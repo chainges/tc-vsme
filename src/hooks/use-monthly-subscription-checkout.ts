@@ -8,10 +8,7 @@ export function useMonthlySubscriptionCheckout() {
 	const { isAuthenticated, isLoading } = useConvexAuth()
 	const [isCheckingOut, setIsCheckingOut] = useState(false)
 
-	const checkout = async (isAnnual = false) => {
-
-        console.log('isAnnual:', isAnnual)
-
+	const checkout = async (plan: 'start' | 'growth', isAnnual = false) => {
 		if (isAnnual) {
 			toast.error('Annual billing is not configured yet.')
 			return
@@ -24,7 +21,7 @@ export function useMonthlySubscriptionCheckout() {
 
 		setIsCheckingOut(true)
 		try {
-			const session = await createCheckout({})
+			const session = await createCheckout({ plan })
 			if (!session.url) throw new Error('Stripe did not return a checkout URL.')
 			window.location.assign(session.url)
 		} catch (error) {

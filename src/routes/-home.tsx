@@ -389,7 +389,7 @@ export default function Home() {
 										</li>
 									))}
 								</ul>
-								<Button className='w-full' variant='outline'>
+								<Button className='w-full' variant='outline' onClick={() => checkout('start')} disabled={isBusy}>
 									{m["home.pricing.starter_cta"]()}
 								</Button>
 							</CardContent>
@@ -421,8 +421,8 @@ export default function Home() {
 									))}
 								</ul>
 								<Button
-									className='w-full bg-(--teal) hover:bg-(--teal)/90 text-white shadow-lg shadow-(--teal)/25'
-									onClick={() => checkout()}
+									className='w-full bg-(--teal) hover:bg-(--teal)/90 cursor-pointer text-white shadow-lg shadow-(--teal)/25'
+									onClick={() => checkout('growth')}
 									disabled={isBusy}
 								>
 									{m["home.pricing.growth_cta"]()}

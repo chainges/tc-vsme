@@ -7,17 +7,18 @@ const stripeClient = new StripeSubscriptions(components.stripe, {});
 
 // Create a checkout session for a subscription
 export const createSubscriptionCheckout = action({
-  args: {},
+  args: { plan: v.union(v.literal("start"), v.literal("growth")) },
   returns: v.object({
     sessionId: v.string(),
     url: v.union(v.string(), v.null()),
   }),
-  handler: async (ctx) => {
+  handler: async (ctx, { plan }) => {
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) throw new Error("Not authenticated");
 
-    const priceId = process.env.STRIPE_MONTHLY_PAYMENT;
-    if (!priceId) throw new Error("STRIPE_MONTHLY_PAYMENT is not configured");
+    const priceVariable = plan === "start" ? "STRIPE_MONTHLY_PAYMENT_START" : "STRIPE_MONTHLY_PAYMENT_GROWTH";
+    const priceId = process.env[priceVariable];
+    if (!priceId) throw new Error(`${priceVariable} is not configured`);
     const siteUrl = process.env.SITE_URL;
     if (!siteUrl) throw new Error("SITE_URL is not configured");
     const origin = new URL(siteUrl).origin;

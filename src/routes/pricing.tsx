@@ -133,6 +133,8 @@ function PricingPage() {
 							]}
 							isRecommended={false}
 							variant="outline"
+							onCheckout={() => checkout('start', isAnnual)}
+							isCheckoutDisabled={isBusy}
 						/>
 
 						{/* Professional Plan - Recommended */}
@@ -175,7 +177,7 @@ function PricingPage() {
 							isRecommended={true}
 							recommendedLabel={m["pricing.plan_recommended"]()}
 							variant="default"
-							onCheckout={() => checkout(isAnnual)}
+							onCheckout={() => checkout('growth', isAnnual)}
 							isCheckoutDisabled={isBusy}
 						/>
 
