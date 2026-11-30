@@ -1,6 +1,6 @@
-import { Loader2, Search } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import { Card, CardContent } from '@/components/ui/card'
+import { Check, Loader2, Search } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useDebounce } from '@/hooks/use-debounce'
@@ -33,35 +33,26 @@ export interface BrregUnit {
 
 interface BrregSearchProps {
 	onSelect: (unit: BrregUnit) => void
+	onClear?: () => void
+	selectedOrg?: BrregUnit | null
 }
 
-export function BrregSearch({ onSelect }: BrregSearchProps) {
-	const [open, setOpen] = useState(false)
-	const [query, setQuery] = useState('')
+export function BrregSearch({
+	onSelect,
+	onClear,
+	selectedOrg,
+}: BrregSearchProps) {
+	const [query, setQuery] = useState(selectedOrg?.navn ?? '')
 	const [results, setResults] = useState<BrregUnit[]>([])
 	const [loading, setLoading] = useState(false)
 	const debouncedQuery = useDebounce(query, 500)
-	const wrapperRef = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
-		function handleClickOutside(event: MouseEvent) {
-			if (
-				wrapperRef.current &&
-				!wrapperRef.current.contains(event.target as Node)
-			) {
-				setOpen(false)
-			}
-		}
-		document.addEventListener('mousedown', handleClickOutside)
-		return () => {
-			document.removeEventListener('mousedown', handleClickOutside)
-		}
-	}, [wrapperRef])
-
-	useEffect(() => {
+		const controller = new AbortController()
 		async function search(searchTerm: string) {
 			if (!searchTerm || searchTerm.length < 3) {
 				setResults([])
+				setLoading(false)
 				return
 			}
 
@@ -80,6 +71,7 @@ export function BrregSearch({ onSelect }: BrregSearchProps) {
 					)}&navnMetodeForSoek=FORTLOEPENDE&size=20`
 				} else {
 					if (isDigits) {
+						setResults([])
 						setLoading(false)
 						return
 					}
@@ -88,11 +80,13 @@ export function BrregSearch({ onSelect }: BrregSearchProps) {
 					)}&navnMetodeForSoek=FORTLOEPENDE&size=20`
 				}
 
-				const res = await fetch(url)
+				const res = await fetch(url, { signal: controller.signal })
+				if (controller.signal.aborted) return
 				if (!res.ok) {
 					setResults([])
 				} else {
 					const data = await res.json()
+					if (controller.signal.aborted) return
 					if (data.organisasjonsnummer) {
 						setResults([data])
 					} else if (data._embedded?.enheter) {
@@ -101,42 +95,36 @@ export function BrregSearch({ onSelect }: BrregSearchProps) {
 						setResults([])
 					}
 				}
-				setOpen(true)
 			} catch (err) {
-				console.error('Failed to search Brreg:', err)
-				setResults([])
+				if (!controller.signal.aborted) {
+					console.error('Failed to search Brreg:', err)
+					setResults([])
+				}
 			} finally {
-				setLoading(false)
+				if (!controller.signal.aborted) setLoading(false)
 			}
 		}
 
-		if (open || debouncedQuery.length >= 3) {
-			search(debouncedQuery)
-		}
+		search(debouncedQuery)
+		return () => controller.abort()
 	}, [debouncedQuery])
 
-	const handleSelect = (org: BrregUnit) => {
-		setQuery(org.navn)
-		setOpen(false)
-		onSelect(org)
-	}
-
 	return (
-		<div className="space-y-2 relative" ref={wrapperRef}>
-			<Label>Search Organization</Label>
+		<div className="space-y-3">
+			<Label htmlFor="organization-search" className="text-xs text-[#56677e]">
+				Search organization
+			</Label>
 			<div className="relative">
-				<Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+				<Search className="absolute text-xs lg:text-md left-3 top-1/2 size-4 -translate-y-1/2 text-[#718096]" />
 				<Input
+					id="organization-search"
 					type="text"
-					placeholder="Search by name or Org. Number..."
-					className="pl-9"
+					placeholder="Search by name or organization number"
+					className="h-9 text-xs lg:text-md lg:h-11 border-[#dce3ed] bg-white pl-10 focus-visible:border-[#2070d7] focus-visible:ring-[#2070d7]/20"
 					value={query}
 					onChange={(e) => {
 						setQuery(e.target.value)
-						if (e.target.value.length >= 3) setOpen(true)
-					}}
-					onFocus={() => {
-						if (results.length > 0) setOpen(true)
+						onClear?.()
 					}}
 				/>
 				{loading && (
@@ -146,50 +134,51 @@ export function BrregSearch({ onSelect }: BrregSearchProps) {
 				)}
 			</div>
 
-			{open && results.length > 0 && (
-				<Card className="absolute z-50 w-full mt-1 max-h-[300px] overflow-auto shadow-lg">
-					<CardContent className="p-0">
-						<ul className="py-1">
-							{results.map((org) => (
-								<li
+			{query === debouncedQuery && results.length > 0 && (
+				<div className="space-y-2">
+					<p className="text-xs font-semibold uppercase text-[#718096] sm:hidden">
+						{results.length} results
+					</p>
+					<div className="max-h-80 space-y-2 overflow-y-auto">
+						{results.map((org) => {
+							const selected =
+								selectedOrg?.organisasjonsnummer === org.organisasjonsnummer
+							return (
+								<Button
 									key={org.organisasjonsnummer}
-									className="px-4 py-2 hover:bg-muted cursor-pointer flex items-center justify-between text-sm"
-									onClick={() => handleSelect(org)}
-									onKeyDown={(e) => {
-										if (e.key === 'Enter' || e.key === ' ') {
-											handleSelect(org)
-										}
-									}}
-									tabIndex={0}
-									role="button"
+									type="button"
+									variant="outline"
+									onClick={() => onSelect(org)}
+									aria-pressed={selected}
+									className={`h-auto min-h-16 w-full justify-between whitespace-normal rounded-lg px-4 py-3 text-left ${selected ? 'border-2 border-success/35 bg-success/[0.04]' : 'border-[#dce3ed] bg-white'}`}
 								>
-									<div className="flex flex-col">
-										<span className="font-medium">{org.navn}</span>
-										<span className="text-xs text-muted-foreground">
-											{org.organisasjonsnummer} •{' '}
-											{org.organisasjonsform?.beskrivelse}
+									<span className="min-w-0">
+										<span className="block text-sm lg:text-md font-bold text-[#10274b]">
+											{org.navn}
 										</span>
-										{org.forretningsadresse && (
-											<span className="text-xs text-muted-foreground">
-												{org.forretningsadresse.adresse?.join(', ')},{' '}
-												{org.forretningsadresse.poststed}
-											</span>
-										)}
-									</div>
-								</li>
-							))}
-						</ul>
-					</CardContent>
-				</Card>
+										<span className="block text-xs font-normal text-[#718096]">
+											{org.organisasjonsnummer}
+											{org.forretningsadresse?.poststed
+												? ` · ${org.forretningsadresse.poststed}`
+												: ''}
+										</span>
+									</span>
+									<span
+										className={`ml-3 flex size-5 shrink-0 items-center justify-center rounded-full border ${selected ? 'border-primary bg-primary text-white' : 'border-[#dce3ed]'}`}
+									>
+										{selected && <Check className="size-3" />}
+									</span>
+								</Button>
+							)
+						})}
+					</div>
+				</div>
 			)}
-
-			{open &&
+			{query === debouncedQuery &&
 				!loading &&
 				results.length === 0 &&
 				debouncedQuery.length >= 3 && (
-					<div className="absolute z-50 w-full mt-1 p-4 text-center text-sm text-muted-foreground bg-background border rounded-md shadow-lg">
-						No organization found.
-					</div>
+					<p className="py-3 text-sm text-[#718096]">No organizations found.</p>
 				)}
 		</div>
 	)

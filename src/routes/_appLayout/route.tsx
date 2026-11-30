@@ -2,7 +2,12 @@
 
 import { convexQuery } from '@convex-dev/react-query'
 import { useQuery } from '@tanstack/react-query'
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import {
+	createFileRoute,
+	Outlet,
+	redirect,
+	useLocation,
+} from '@tanstack/react-router'
 import { useStore } from '@tanstack/react-store'
 import { api } from 'convex/_generated/api'
 import { useConvexAuth } from 'convex/react'
@@ -47,9 +52,10 @@ import { getLocale, setLocale } from '@/paraglide/runtime'
  */
 export const Route = createFileRoute('/_appLayout')({
 	component: RouteComponent,
-	beforeLoad: async () => {
+	beforeLoad: async ({ location }) => {
 		// Fetch full authentication context with metadata
 		const authContext = await getAuthContext()
+		const isPaymentSuccess = location.pathname === '/app/payment/success'
 
 		// const hasVsme = authContext?.hasVsme
 		// const orgHasVsme = authContext?.orgHasVsme
@@ -62,12 +68,16 @@ export const Route = createFileRoute('/_appLayout')({
 		}
 
 		// Check 2: User must have VSME access (either personal or org-level)
-		if (!authContext.hasVsme && !authContext.orgHasVsme) {
+		if (
+			!isPaymentSuccess &&
+			!authContext.hasVsme &&
+			!authContext.orgHasVsme
+		) {
 			throw redirect({ to: '/' })
 		}
 
 		// Check 3: User must complete organization setup if needed
-		if (authContext.needsOrgSetup) {
+		if (!isPaymentSuccess && authContext.needsOrgSetup) {
 			throw redirect({ to: '/create-organization' })
 		}
 
@@ -82,6 +92,7 @@ const languages: Language[] = [
 ]
 
 function RouteComponent() {
+	const pathname = useLocation().pathname
 	// Auth context is available via Route.useRouteContext() for child routes
 	const { authContext } = Route.useRouteContext()
 	const needsOrgSetup = authContext?.needsOrgSetup
@@ -128,6 +139,7 @@ function RouteComponent() {
 			})
 		}
 	}
+	if (pathname === '/app/payment/success') return <Outlet />
 
 	return (
 		<SidebarProvider>

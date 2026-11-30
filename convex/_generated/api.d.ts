@@ -10,6 +10,7 @@
 
 import type * as _utils_auth from "../_utils/auth.js";
 import type * as _utils_readiness from "../_utils/readiness.js";
+import type * as clerk from "../clerk.js";
 import type * as emissions from "../emissions.js";
 import type * as emissionsQueries from "../emissionsQueries.js";
 import type * as enviroment from "../enviroment.js";
@@ -25,12 +26,14 @@ import type * as forms_submit from "../forms/submit.js";
 import type * as general from "../general.js";
 import type * as getTargets from "../getTargets.js";
 import type * as governance from "../governance.js";
+import type * as http from "../http.js";
 import type * as mongodb_client from "../mongodb/client.js";
 import type * as mongodb_queries from "../mongodb/queries.js";
 import type * as organizations from "../organizations.js";
 import type * as report from "../report.js";
 import type * as reportMutations from "../reportMutations.js";
 import type * as social from "../social.js";
+import type * as stripe from "../stripe.js";
 import type * as targets from "../targets.js";
 import type * as todos from "../todos.js";
 import type * as users from "../users.js";
@@ -44,6 +47,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   "_utils/auth": typeof _utils_auth;
   "_utils/readiness": typeof _utils_readiness;
+  clerk: typeof clerk;
   emissions: typeof emissions;
   emissionsQueries: typeof emissionsQueries;
   enviroment: typeof enviroment;
@@ -59,12 +63,14 @@ declare const fullApi: ApiFromModules<{
   general: typeof general;
   getTargets: typeof getTargets;
   governance: typeof governance;
+  http: typeof http;
   "mongodb/client": typeof mongodb_client;
   "mongodb/queries": typeof mongodb_queries;
   organizations: typeof organizations;
   report: typeof report;
   reportMutations: typeof reportMutations;
   social: typeof social;
+  stripe: typeof stripe;
   targets: typeof targets;
   todos: typeof todos;
   users: typeof users;
@@ -96,4 +102,6 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  stripe: import("@convex-dev/stripe/_generated/component.js").ComponentApi<"stripe">;
+};

@@ -51,6 +51,7 @@ import { Route as DemoLayoutDemoFormContactRouteImport } from './routes/_demoLay
 import { Route as DemoLayoutDemoFormAddressRouteImport } from './routes/_demoLayout/demo/form.address'
 import { Route as DemoLayoutDemoApiTqTodosRouteImport } from './routes/_demoLayout/demo/api.tq-todos'
 import { Route as DemoLayoutDemoApiNamesRouteImport } from './routes/_demoLayout/demo/api.names'
+import { Route as AppLayoutAppPaymentSuccessRouteImport } from './routes/_appLayout/app/payment/success'
 import { Route as DemoLayoutDemoStartSsrIndexRouteImport } from './routes/_demoLayout/demo/start.ssr.index'
 import { Route as DemoLayoutDemoStartSsrSpaModeRouteImport } from './routes/_demoLayout/demo/start.ssr.spa-mode'
 import { Route as DemoLayoutDemoStartSsrFullSsrRouteImport } from './routes/_demoLayout/demo/start.ssr.full-ssr'
@@ -287,6 +288,12 @@ const DemoLayoutDemoApiNamesRoute = DemoLayoutDemoApiNamesRouteImport.update({
   path: '/demo/api/names',
   getParentRoute: () => DemoLayoutRouteRoute,
 } as any)
+const AppLayoutAppPaymentSuccessRoute =
+  AppLayoutAppPaymentSuccessRouteImport.update({
+    id: '/app/payment/success',
+    path: '/app/payment/success',
+    getParentRoute: () => AppLayoutRouteRoute,
+  } as any)
 const DemoLayoutDemoStartSsrIndexRoute =
   DemoLayoutDemoStartSsrIndexRouteImport.update({
     id: '/demo/start/ssr/',
@@ -363,6 +370,7 @@ export interface FileRoutesByFullPath {
   '/demo/tanstack-query': typeof DemoLayoutDemoTanstackQueryRoute
   '/app/': typeof AppLayoutAppIndexRoute
   '/demo/': typeof DemoLayoutDemoIndexRoute
+  '/app/payment/success': typeof AppLayoutAppPaymentSuccessRoute
   '/demo/api/names': typeof DemoLayoutDemoApiNamesRoute
   '/demo/api/tq-todos': typeof DemoLayoutDemoApiTqTodosRoute
   '/demo/form/address': typeof DemoLayoutDemoFormAddressRoute
@@ -414,6 +422,7 @@ export interface FileRoutesByTo {
   '/demo/tanstack-query': typeof DemoLayoutDemoTanstackQueryRoute
   '/app': typeof AppLayoutAppIndexRoute
   '/demo': typeof DemoLayoutDemoIndexRoute
+  '/app/payment/success': typeof AppLayoutAppPaymentSuccessRoute
   '/demo/api/names': typeof DemoLayoutDemoApiNamesRoute
   '/demo/api/tq-todos': typeof DemoLayoutDemoApiTqTodosRoute
   '/demo/form/address': typeof DemoLayoutDemoFormAddressRoute
@@ -468,6 +477,7 @@ export interface FileRoutesById {
   '/_demoLayout/demo/tanstack-query': typeof DemoLayoutDemoTanstackQueryRoute
   '/_appLayout/app/': typeof AppLayoutAppIndexRoute
   '/_demoLayout/demo/': typeof DemoLayoutDemoIndexRoute
+  '/_appLayout/app/payment/success': typeof AppLayoutAppPaymentSuccessRoute
   '/_demoLayout/demo/api/names': typeof DemoLayoutDemoApiNamesRoute
   '/_demoLayout/demo/api/tq-todos': typeof DemoLayoutDemoApiTqTodosRoute
   '/_demoLayout/demo/form/address': typeof DemoLayoutDemoFormAddressRoute
@@ -521,6 +531,7 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/app/'
     | '/demo/'
+    | '/app/payment/success'
     | '/demo/api/names'
     | '/demo/api/tq-todos'
     | '/demo/form/address'
@@ -572,6 +583,7 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/app'
     | '/demo'
+    | '/app/payment/success'
     | '/demo/api/names'
     | '/demo/api/tq-todos'
     | '/demo/form/address'
@@ -625,6 +637,7 @@ export interface FileRouteTypes {
     | '/_demoLayout/demo/tanstack-query'
     | '/_appLayout/app/'
     | '/_demoLayout/demo/'
+    | '/_appLayout/app/payment/success'
     | '/_demoLayout/demo/api/names'
     | '/_demoLayout/demo/api/tq-todos'
     | '/_demoLayout/demo/form/address'
@@ -963,6 +976,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoLayoutDemoApiNamesRouteImport
       parentRoute: typeof DemoLayoutRouteRoute
     }
+    '/_appLayout/app/payment/success': {
+      id: '/_appLayout/app/payment/success'
+      path: '/app/payment/success'
+      fullPath: '/app/payment/success'
+      preLoaderRoute: typeof AppLayoutAppPaymentSuccessRouteImport
+      parentRoute: typeof AppLayoutRouteRoute
+    }
     '/_demoLayout/demo/start/ssr/': {
       id: '/_demoLayout/demo/start/ssr/'
       path: '/demo/start/ssr'
@@ -1033,6 +1053,7 @@ interface AppLayoutRouteRouteChildren {
   AppLayoutAppEmissionsRoute: typeof AppLayoutAppEmissionsRoute
   AppLayoutAppOrderRoute: typeof AppLayoutAppOrderRoute
   AppLayoutAppIndexRoute: typeof AppLayoutAppIndexRoute
+  AppLayoutAppPaymentSuccessRoute: typeof AppLayoutAppPaymentSuccessRoute
   AppLayoutAppEnvironmentalIndexRoute: typeof AppLayoutAppEnvironmentalIndexRoute
   AppLayoutAppGeneralIndexRoute: typeof AppLayoutAppGeneralIndexRoute
   AppLayoutAppGenerateIndexRoute: typeof AppLayoutAppGenerateIndexRoute
@@ -1047,6 +1068,7 @@ const AppLayoutRouteRouteChildren: AppLayoutRouteRouteChildren = {
   AppLayoutAppEmissionsRoute: AppLayoutAppEmissionsRoute,
   AppLayoutAppOrderRoute: AppLayoutAppOrderRoute,
   AppLayoutAppIndexRoute: AppLayoutAppIndexRoute,
+  AppLayoutAppPaymentSuccessRoute: AppLayoutAppPaymentSuccessRoute,
   AppLayoutAppEnvironmentalIndexRoute: AppLayoutAppEnvironmentalIndexRoute,
   AppLayoutAppGeneralIndexRoute: AppLayoutAppGeneralIndexRoute,
   AppLayoutAppGenerateIndexRoute: AppLayoutAppGenerateIndexRoute,

@@ -51,7 +51,7 @@ export default function Header() {
 				<div className="flex items-center justify-between h-16">
 					<div className="flex items-center gap-2">
 						{/* Mobile Menu Trigger */}
-						<Sheet open={isOpen} onOpenChange={setIsOpen}>
+						{/* <Sheet open={isOpen} onOpenChange={setIsOpen}>
 							<SheetTrigger asChild>
 								<Button
 									variant="ghost"
@@ -102,7 +102,7 @@ export default function Header() {
 									</Link>
 								</nav>
 							</SheetContent>
-						</Sheet>
+						</Sheet> */}
 
 						{/* Logo/Brand */}
 						<Link

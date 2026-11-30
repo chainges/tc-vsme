@@ -31,10 +31,13 @@ import {
 	CardTitle,
 	GlowingCard,
 } from '@/components/ui/GlowingCard'
+import { useMonthlySubscriptionCheckout } from '@/hooks/use-monthly-subscription-checkout'
 import { ContactForm } from '@/lib/forms/forms/ContactForm'
 import { m } from '@/paraglide/messages'
 
 export default function Home() {
+	const { checkout, isBusy } = useMonthlySubscriptionCheckout()
+
 	return (
 		<div className='min-h-screen bg-background text-foreground overflow-x-hidden'>
 			{/* Decorative Background Elements */}
@@ -417,7 +420,11 @@ export default function Home() {
 										</li>
 									))}
 								</ul>
-								<Button className='w-full bg-(--teal) hover:bg-(--teal)/90 text-white shadow-lg shadow-(--teal)/25'>
+								<Button
+									className='w-full bg-(--teal) hover:bg-(--teal)/90 text-white shadow-lg shadow-(--teal)/25'
+									onClick={() => checkout()}
+									disabled={isBusy}
+								>
 									{m["home.pricing.growth_cta"]()}
 								</Button>
 							</CardContent>

@@ -25,6 +25,7 @@ import {
 	CardTitle,
 } from '@/components/ui/card'
 import { Switch } from '@/components/ui/switch'
+import { useMonthlySubscriptionCheckout } from '@/hooks/use-monthly-subscription-checkout'
 import { m } from '@/paraglide/messages'
 
 export const Route = createFileRoute('/pricing')({
@@ -33,6 +34,7 @@ export const Route = createFileRoute('/pricing')({
 
 function PricingPage() {
 	const [isAnnual, setIsAnnual] = useState(false)
+	const { checkout, isBusy } = useMonthlySubscriptionCheckout()
 
 	const toggleBilling = () => {
 		setIsAnnual(!isAnnual)
@@ -173,6 +175,8 @@ function PricingPage() {
 							isRecommended={true}
 							recommendedLabel={m["pricing.plan_recommended"]()}
 							variant="default"
+							onCheckout={() => checkout(isAnnual)}
+							isCheckoutDisabled={isBusy}
 						/>
 
 						{/* Enterprise Plan */}
@@ -272,6 +276,8 @@ interface PricingCardProps {
 	isRecommended: boolean
 	recommendedLabel?: string
 	variant: 'default' | 'outline'
+	onCheckout?: () => void
+	isCheckoutDisabled?: boolean
 }
 
 function PricingCard({
@@ -284,6 +290,8 @@ function PricingCard({
 	isRecommended,
 	recommendedLabel,
 	variant,
+	onCheckout,
+	isCheckoutDisabled = false,
 }: PricingCardProps) {
 	return (
 		<div
@@ -332,8 +340,10 @@ function PricingCard({
 						isRecommended ? 'bg-(--teal) hover:bg-(--teal)/90 text-white' : ''
 					}`}
 					variant={variant}
+					onClick={onCheckout}
+					disabled={isCheckoutDisabled}
 				>
-					{ctaText}
+					{isCheckoutDisabled && onCheckout ? 'Redirecting...' : ctaText}
 					<ArrowRight className="ml-2 h-4 w-4" />
 				</Button>
 			</CardFooter>

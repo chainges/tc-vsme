@@ -88,24 +88,24 @@ function SignedInButtons() {
 	const orgHasVsme = Boolean(organization?.publicMetadata?.hasVsme)
 	const vsmeDb = Boolean(organization?.publicMetadata?.vsmeDb)
 
+	// if current route is /create-organization, we might want to hide the "Setup Organization" link to avoid redundancy.
+
+	const isCreateOrgRoute = window.location.pathname === '/create-organization'
+
 	return (
-		<div className="flex items-center gap-4">
+		<div className='flex items-center gap-4'>
 			{/* No VSME access: Show "Get Access" link */}
 			{!hasVsme && !orgHasVsme && (
-				<Link
-					to="/"
-					hash="contact"
-					className="text-sm font-medium text-foreground hover:text-accent transition-colors"
-				>
+				<Link to='/' hash='pricing' className='text-sm font-medium text-foreground hover:text-accent transition-colors'>
 					Get started! {orgHasVsme}
 				</Link>
 			)}
 
 			{/* Has VSME but no org/db: Show "Create Organization" link */}
-			{(orgHasVsme || hasVsme) && !vsmeDb && (
+			{(orgHasVsme || hasVsme) && !vsmeDb && !isCreateOrgRoute && (
 				<Link
-					to="/create-organization"
-					className="text-sm font-medium text-foreground hover:text-accent transition-colors"
+					to='/create-organization'
+					className='text-sm font-medium text-foreground hover:text-accent transition-colors'
 				>
 					Setup Organization
 				</Link>
@@ -113,10 +113,10 @@ function SignedInButtons() {
 
 			{/* Full Access: Show Dashboard button */}
 			{orgHasVsme && vsmeDb && (
-				<Button asChild variant="outline" size="sm">
-					<Link to="/app">
+				<Button asChild variant='outline' size='sm'>
+					<Link to='/app'>
 						Dashboard
-						<ArrowRight className="ml-2 h-4 w-4" />
+						<ArrowRight className='ml-2 h-4 w-4' />
 					</Link>
 				</Button>
 			)}
