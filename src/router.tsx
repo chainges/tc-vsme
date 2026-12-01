@@ -18,8 +18,8 @@ export const getRouter = () => {
 		const router = createRouter({
 			routeTree,
 			defaultPreload: "intent",
-			defaultPendingMs: 200,
-			defaultPendingMinMs: 200,
+			defaultPendingMs: 1000,
+			defaultPendingMinMs: 1000,
 			defaultPendingComponent: () => (
 				<LoadingSkeleton variant="cards" count={1} />
 			),

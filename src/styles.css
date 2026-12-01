@@ -20,7 +20,7 @@ code {
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: oklch(0.9842 0.0034 247.86);
   --foreground: oklch(0.129 0.042 264.695);
 
 
@@ -46,7 +46,7 @@ code {
   --chart-3: oklch(0.7393 0.1172 93.8743);
   --chart-4: oklch(0.5750 0.2289 320.5173);
   --chart-5: oklch(0.7238 0.1341 20.9066);
-  --sidebar: oklch(0.9451 0.0034 247.8595);
+  --sidebar: oklch(1 0 0);
   --sidebar-foreground: oklch(0.3052 0 0);
   --sidebar-primary: oklch(0.7303 0.1944 147.4439);
   --sidebar-primary-foreground: oklch(1.0000 0 0);
@@ -89,7 +89,6 @@ code {
   --info-foreground: oklch(0.9 0.63 256);
   --info-background: oklch(0.965 0.022 240);
   --info-border: oklch(0.86 0.06 245);
-  --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
 
   /* Highcharts theme overrides (light) */

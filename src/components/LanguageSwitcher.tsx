@@ -21,6 +21,7 @@ export interface LanguageSwitcherProps {
 	onChange?: (code: string) => void | Promise<void>
 	className?: string
 	showIcon?: boolean
+	showCode?: boolean
 }
 
 export function LanguageSwitcher({
@@ -31,6 +32,7 @@ export function LanguageSwitcher({
 	onChange,
 	className,
 	showIcon = false,
+	showCode = false,
 }: LanguageSwitcherProps) {
 	const currentLanguage = languages.find((lang) => lang.code === value)
 	const displayLabel =
@@ -45,11 +47,12 @@ export function LanguageSwitcher({
 					aria-label={`Select language, current language ${displayLabel}`}
 					className={cn(
 						'gap-2',
-						showIcon && 'min-h-10 min-w-10 md:min-h-8 md:min-w-0',
+						showIcon && 'min-h-6 md:min-h-10 min-w-10 md:min-w-0',
 						className,
 					)}
 				>
-					{showIcon ? <Globe className="size-4" /> : displayLabel}
+					{showIcon ? <Globe className="size-3" /> : displayLabel}
+					{showIcon && showCode && <span className="text-xs md:text-md">{value.toUpperCase()}</span>}
 					{!showIcon && <ChevronDown className="size-4" />}
 				</Button>
 			</DropdownMenuTrigger>
@@ -59,7 +62,7 @@ export function LanguageSwitcher({
 						key={language.code}
 						onClick={() => onChange?.(language.code)}
 						className={cn(
-							'cursor-pointer',
+							'cursor-pointer text-xs md:text-md',
 							value === language.code && 'bg-accent',
 						)}
 					>
