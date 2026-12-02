@@ -1,6 +1,6 @@
 import { useStore } from "@tanstack/react-form"
 import { useStore as useYearStore } from "@tanstack/react-store"
-import { AlertTriangleIcon, LeafIcon, Plus, RecycleIcon, RefreshCwIcon, Trash2, TrashIcon } from "lucide-react"
+import { AlertTriangleIcon, Box, LeafIcon, Plus, RecycleIcon, RefreshCwIcon, Trash2, TrashIcon } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -162,38 +162,39 @@ export function B7ResourceUseCircularEconomyForm() {
 											const formatTotal = (value: number) => value.toLocaleString(getLocale(), { maximumFractionDigits: 8 })
 											const hasVolume = entries.some((entry) => entry.unit === 'm³')
 
-											return (
-												<Card className='gap-3 border-0 dark:border dark:border-success/35 py-0 shadow-none md:gap-0 md:overflow-hidden md:rounded-md md:border'>
-													{/* Mobile summary */}
-													<div className='flex justify-center md:hidden'>
-														<Badge
-															variant='secondary'
-															className='h-auto max-w-full flex-wrap justify-center gap-x-2 gap-y-1 whitespace-normal rounded-full px-3 py-1.5 font-normal text-muted-foreground'
-														>
-															<span>
-																{m["environmental.B7.materialCount"]({
-																	count: entries.length,
-																})}
-															</span>
+													if (entries.length === 0) {
+												const addMaterial = (materialType = '') => {
+													field.pushValue({ id: crypto.randomUUID(), materialType, volume: 0, unit: 'tonn' })
+												}
 
-															<span>
-																{m["environmental.B7.totalMass"]()}:
-																<strong className='ml-1 text-foreground'>{formatTotal(totals.tonnes)} t</strong>
-															</span>
-
-															{hasVolume && (
-																<span>
-																	{m["environmental.B7.totalVolume"]()}:
-																	<strong className='ml-1 text-foreground'>{formatTotal(totals.cubicMetres)} m³</strong>
-																</span>
-															)}
-														</Badge>
+												return (
+													<div className='flex w-full flex-col items-center rounded-md border border-dashed border-border px-4 py-8 text-center md:py-10'>
+														<div className='mb-3 flex size-11 items-center justify-center rounded-full bg-basic/10 text-basic dark:bg-brand/15 dark:text-teal'>
+															<Box className='size-5' aria-hidden='true' />
+														</div>
+														<h3 className='text-sm font-semibold text-prime'>{m["environmental.B7.noMaterials"]()}</h3>
+														<p className='mt-1 max-w-xs text-xs text-muted-foreground'>{m["environmental.B7.noMaterialsDescription"]()}</p>
+														<Button type='button' size='sm' className='mt-4 cursor-pointer w-full rounded-full bg-basic text-white hover:bg-basic/90 dark:bg-brand dark:hover:bg-brand/90 md:w-auto' onClick={() => addMaterial()} disabled={status === 'submitted'}>
+															<Plus className='size-4' />
+															{m["environmental.B7.addMaterialType"]()}
+														</Button>
+														{/* <div className='mt-4 flex max-w-xs flex-wrap justify-center gap-1.5'>
+															{suggestions.map((material) => (
+																<Button key={material} type='button' variant='outline' size='sm' className='h-7 rounded-full border-border bg-muted/50 px-2 text-xs text-prime' onClick={() => addMaterial(material)} disabled={status === 'submitted'}>
+																	<Plus className='size-3' />{material}
+																</Button>
+															))}
+														</div> */}
 													</div>
+												)
+											}
 
+											return (
+												<Card className='gap-0 overflow-hidden rounded-md border border-border py-0 shadow-none'>
 													<CardContent className='p-0'>
-														<Table className='block md:table dark:border-success/35'>
+														<Table className='block md:table border-border'>
 															{/* Desktop header */}
-															<TableHeader className='hidden bg-gray-100 dark:bg-success/[0.04] dark:border-b dark:border-b-success/35 md:table-header-group'>
+															<TableHeader className='hidden md:table-header-group'>
 																<TableRow className='hover:bg-transparent'>
 																	<TableHead className='w-[40%] px-4'>{m["environmental.B7.materialType"]()}</TableHead>
 
@@ -208,14 +209,15 @@ export function B7ResourceUseCircularEconomyForm() {
 															</TableHeader>
 
 															{/* Material entries */}
-															<TableBody className='block space-y-3 dark:border-y dark:border-y-success/35 md:table-row-group md:space-y-0'>
+															<TableBody className='block md:table-row-group'>
 																{entries.map((item, i) => (
 																	<TableRow
 																		key={item.id}
-																		className='relative grid grid-cols-2 gap-3 rounded-md border p-3 hover:bg-transparent md:table-row md:rounded-none md:border-0 md:border-t md:p-0'
+																		className='relative grid grid-cols-2 gap-3 border-x-0 border-t-0 border-b border-border p-3 last:border-b-0 hover:bg-transparent md:table-row md:rounded-none md:border-0 md:border-t md:p-0'
 																	>
 																		{/* Material type */}
-																		<TableCell className='col-span-2 min-w-0 whitespace-normal p-0 pr-11 **:data-[slot=field-label]:sr-only md:w-[40%] md:px-4 md:py-3 md:pr-4'>
+																		<TableCell className='col-span-2 min-w-0 whitespace-normal p-0 md:w-[40%] md:px-4 md:py-3 md:pr-4 md:**:data-[slot=field-label]:sr-only'>
+																			
 																			<form.AppField name={`annualMassFlows[${i}].materialType`}>
 																				{(f) => (
 																					<f.TextField
@@ -227,7 +229,7 @@ export function B7ResourceUseCircularEconomyForm() {
 																		</TableCell>
 
 																		{/* Mass flow */}
-																		<TableCell className='min-w-0 whitespace-normal p-0 md:w-[35%] md:px-4 md:py-3 md:**:data-[slot=field-label]:sr-only'>
+																		<TableCell className='col-span-2 min-w-0 whitespace-normal p-0 md:col-span-1 md:w-[35%] md:px-4 md:py-3 md:**:data-[slot=field-label]:sr-only'>
 																			<form.AppField name={`annualMassFlows[${i}].volume`}>
 																				{(f) => (
 																					<f.NumberField
@@ -240,19 +242,14 @@ export function B7ResourceUseCircularEconomyForm() {
 																		</TableCell>
 
 																		{/* Unit */}
-																		<TableCell className='min-w-0 whitespace-normal p-0 md:w-[20%] md:min-w-25 md:px-4 md:py-3 md:**:data-[slot=field-label]:sr-only'>
+																		<TableCell className='col-span-2 min-w-0 whitespace-normal p-0 pr-12 md:col-span-1 md:w-[20%] md:min-w-25 md:px-4 md:py-3 md:pr-4 md:**:data-[slot=field-label]:sr-only'>
 																			<form.AppField name={`annualMassFlows[${i}].unit`}>
 																				{(f) => (
 																					<f.SelectField
 																						label={m["environmental.B7.unit"]()}
 																						options={RECYCLED_MATERIAL_UNITS.map((unit) => ({
 																							value: unit,
-																							label:
-																								unit === "tonn"
-																									? m["environmental.B7.tonnes"]()
-																									: unit === "kg"
-																										? m["environmental.B7.kilograms"]()
-																										: unit,
+																							label: unit
 																						}))}
 																					/>
 																				)}
@@ -260,12 +257,12 @@ export function B7ResourceUseCircularEconomyForm() {
 																		</TableCell>
 
 																		{/* Remove material */}
-																		<TableCell className='absolute right-3 top-3 p-0 md:static md:w-12 md:px-2 md:py-3'>
+																		<TableCell className='absolute right-3 bottom-3 p-0 md:static md:w-12 md:px-2 md:py-3'>
 																			<Button
 																				type='button'
-																				variant='delete'
+																				variant='ghost'
 																				size='icon'
-																				className='size-9'
+																				className='size-8 text-muted-foreground hover:text-destructive'
 																				aria-label={m["environmental.B7.removeMaterial"]()}
 																				onClick={() => field.removeValue(i)}
 																				disabled={status === "submitted"}
@@ -278,14 +275,15 @@ export function B7ResourceUseCircularEconomyForm() {
 															</TableBody>
 
 															{/* Desktop footer */}
-															<TableFooter className='hidden bg-gray-100 dark:bg-success/[0.04] md:table-footer-group'>
+															<TableFooter className='hidden dark:bg-success/[0.04] md:table-footer-group'>
 																<TableRow className='hover:bg-transparent'>
 																	<TableCell colSpan={4} className='p-4'>
 																		<div className='flex flex-wrap items-center justify-between gap-3'>
 																			<Button
 																				type='button'
-																				variant='outline'
+																				variant='ghost'
 																				size='sm'
+																				className='h-auto px-0 text-basic hover:bg-transparent hover:text-basic'
 																				onClick={() =>
 																					field.pushValue({
 																						id: crypto.randomUUID(),
@@ -323,12 +321,13 @@ export function B7ResourceUseCircularEconomyForm() {
 															</TableFooter>
 														</Table>
 
-														{/* Mobile add material button */}
+															{/* Mobile add and totals footer */}
+													<div className='flex flex-wrap flex-col items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs md:hidden'>
 														<Button
 															type='button'
-															variant='outline'
+																	variant='ghost'
 															size='sm'
-															className='mt-3 w-full border-dashed md:hidden'
+																	className='h-auto px-0 text-basic hover:bg-transparent hover:text-basic'
 															onClick={() =>
 																field.pushValue({
 																	id: crypto.randomUUID(),
@@ -342,6 +341,19 @@ export function B7ResourceUseCircularEconomyForm() {
 															<Plus className='size-4' />
 															{m["environmental.B7.addMaterialType"]()}
 														</Button>
+														<div className='flex flex-wrap gap-x-3 gap-y-1 text-mute'>
+															<span>
+																{m["environmental.B7.totalMass"]()}
+																<strong className='ml-1 text-foreground'>{formatTotal(totals.tonnes)} t</strong>
+															</span>
+															{hasVolume && (
+																<span>
+																	{m["environmental.B7.totalVolume"]()}
+																	<strong className='ml-1 text-foreground'>{formatTotal(totals.cubicMetres)} m³</strong>
+																</span>
+															)}
+														</div>
+													</div>
 													</CardContent>
 												</Card>
 											)

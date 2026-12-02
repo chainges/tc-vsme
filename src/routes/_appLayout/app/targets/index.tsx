@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Goal } from 'lucide-react'
+import { Goal, LockKeyhole } from 'lucide-react'
 import { useState } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -25,6 +25,7 @@ export const Route = createFileRoute('/_appLayout/app/targets/')({
 
 function TargetsPage() {
 	const [selectedBaseYear, setSelectedBaseYear] = useState<number | null>(null)
+	const [activeTab, setActiveTab] = useState('main')
 
 	// Fetch all targets-related data
 	const {
@@ -77,34 +78,43 @@ function TargetsPage() {
 	} = useTargetsComputedValues(
 		existingTargets,
 	)
+	const hasTargetsSetup = Boolean(existingTargets?.projections?.length)
 
 	return (
-		<div className='p-6 space-y-8 w-full mx-auto'>
-			<div>
-				<h1 className='flex items-center gap-2.5 text-xl font-semibold'>
-					<Goal className='size-5 text-primary' />
-					Climate emissions targets
-				</h1>
-				<p className='mt-1 text-sm text-muted-foreground'>Setting climate targets for {companyName}</p>
+		<div className='mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 py-5 sm:px-4 md:gap-8 md:p-6 lg:px-8'>
+			<div className='flex items-center gap-3'>
+				
+				<div className='min-w-0'>
+					<h1 className='text-lg font-semibold md:text-xl'>Climate emissions targets</h1>
+					<p className='mt-1 text-xs text-muted-foreground md:text-sm'>Setting climate targets for {companyName}</p>
+				</div>
 			</div>
 
-			<Tabs defaultValue='main' className='w-full'>
-				<TabsList className='grid h-auto min-h-11 w-full grid-cols-4 sm:h-9 sm:min-h-0'>
-					<TabsTrigger className='min-h-10 px-1 text-xs sm:min-h-0 sm:px-2 sm:text-sm' value='main'>
-						Main
+			<Tabs value={activeTab} onValueChange={setActiveTab} className='w-full'>
+				<TabsList variant='line' className='grid h-12 w-full grid-cols-4 rounded-none p-0'>
+					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-[11px] after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='main'>
+						<span>Main</span>
+						<span className={`size-1.5 rounded-full sm:hidden ${hasTargetsSetup ? 'bg-emerald-500' : 'bg-amber-400'}`} aria-hidden='true' />
+						<span className={`hidden items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium sm:inline-flex ${hasTargetsSetup ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-400'}`}>
+							<span className={`size-1.5 rounded-full ${hasTargetsSetup ? 'bg-emerald-500' : 'bg-amber-400'}`} aria-hidden='true' />
+							{hasTargetsSetup ? 'Complete' : 'To do'}
+						</span>
 					</TabsTrigger>
-					<TabsTrigger className='min-h-10 px-1 text-xs sm:min-h-0 sm:px-2 sm:text-sm' value='scope1'>
-						Scope 1
+					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-[11px] after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope1'>
+						{!hasTargetsSetup && <LockKeyhole className='size-3 shrink-0' aria-hidden='true' />}
+						<span>Scope 1</span>
 					</TabsTrigger>
-					<TabsTrigger className='min-h-10 px-1 text-xs sm:min-h-0 sm:px-2 sm:text-sm' value='scope2'>
-						Scope 2
+					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-[11px] after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope2'>
+						{!hasTargetsSetup && <LockKeyhole className='size-3 shrink-0' aria-hidden='true' />}
+						<span>Scope 2</span>
 					</TabsTrigger>
-					<TabsTrigger className='min-h-10 px-1 text-xs sm:min-h-0 sm:px-2 sm:text-sm' value='scope3'>
-						Scope 3
+					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-[11px] after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope3'>
+						{!hasTargetsSetup && <LockKeyhole className='size-3 shrink-0' aria-hidden='true' />}
+						<span>Scope 3</span>
 					</TabsTrigger>
 				</TabsList>
 
-				<div className='mt-6'>
+				<div className='mt-5 md:mt-6'>
 					<TabsContent value='main' className='mt-0'>
 						<AnimatePresence>
 							{!organization || existingTargets === undefined ? 
@@ -141,6 +151,7 @@ function TargetsPage() {
 									isSavingScope1={isSavingScope1}
 									existingTargets={existingTargets}
 									baseScope1Value={baseScope1Value}
+									onGoToMain={() => setActiveTab('main')}
 								/>
 							</motion.div>
 							}
@@ -160,6 +171,7 @@ function TargetsPage() {
 									isSavingScope2={isSavingScope2}
 									existingTargets={existingTargets}
 									baseScope2Value={baseScope2Value}
+										onGoToMain={() => setActiveTab('main')}
 								/>
 							</motion.div>}
 						</AnimatePresence>
@@ -176,6 +188,7 @@ function TargetsPage() {
 									existingTargets={existingTargets}
 									baseScope3Value={baseScope3Value}
 									baseYearEmissionsData={baseYearEmissionsData}
+										onGoToMain={() => setActiveTab('main')}
 								/>
 							</motion.div>}
 						</AnimatePresence>

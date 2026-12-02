@@ -175,7 +175,7 @@ export function B1GeneralForm() {
 				>
 					<fieldset disabled={status === "submitted"} className='space-y-6'>
 						{/* Row 1: Reporting Year & Org Number is hidden */}
-						<p>ReportType: {reportType2 ? "True" : "False"}</p>
+						
 						<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 							<form.AppField name='reportingYear'>
 								{(field) => <field.TextField label={m["general.reportingYear"]()} placeholder='YYYY' disabled hidden />}

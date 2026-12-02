@@ -54,10 +54,12 @@ export function SelectField({
 					))}
 				</SelectContent>
 			</Select>
-			<FieldContent>
-				{description && <FieldDescription>{description}</FieldDescription>}
-				{isInvalid && <FieldError errors={field.state.meta.errors} />}
-			</FieldContent>
+			{(description || isInvalid) && (
+				<FieldContent>
+					{description && <FieldDescription>{description}</FieldDescription>}
+					{isInvalid && <FieldError errors={field.state.meta.errors} />}
+				</FieldContent>
+			)}
 		</Field>
 	)
 }

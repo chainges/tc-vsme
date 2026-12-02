@@ -53,15 +53,15 @@ export function AppHeader({
 		page && page !== 'app' ? (pageLabels[page] ?? page) : undefined
 
 	return (
-		<header className="flex shrink-0 items-center justify-between gap-2 bg-sidebar px-3 py-2 sm:px-4">
+		<header className="flex shrink-0 items-center border-b border-b-border justify-between gap-2 bg-sidebar px-3 py-2 sm:px-4">
 			<div className="flex min-w-0 items-center gap-2 sm:gap-3">
-				<SidebarTrigger className="size-9 shrink-0" />
-				<Link to="/app" aria-label="TC-VSME dashboard" className="shrink-0">
-					<Logo className="h-5 md:h-6" />
+				<SidebarTrigger className="size-9 hover:bg-basic/15 text-prime hover:text-prime cursor-pointer shrink-0" />
+				<Link to="/" aria-label="TC-VSME dashboard" className="shrink-0">
+					<Logo className="h-3 md:h-4" />
 				</Link>
-				<span className="hidden rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground md:inline">
+				{/* <span className="hidden rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground md:inline">
 					VSME
-				</span>
+				</span> */}
 				<Breadcrumb className="hidden min-w-0 border-l pl-3 lg:block">
 					<BreadcrumbList className="flex-nowrap overflow-hidden whitespace-nowrap">
 						<BreadcrumbItem>
@@ -116,13 +116,14 @@ export function AppHeader({
 					languages={languages}
 					value={currentLocale}
 					onChange={(code) => setLocale(code as typeof currentLocale)}
-					variant="outline"
+					variant="help"
 					showIcon
 					showCode
 					className="rounded-full"
 				/>
                 
 					<ThemeSwitcher />
+                    <div className="hidden md:block h-6 w-px mx-2 bg-prime"></div>
 				<div className="hidden md:block">
 				<UserButton />
 				</div>

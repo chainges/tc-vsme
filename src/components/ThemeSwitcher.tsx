@@ -7,12 +7,12 @@ export function ThemeSwitcher() {
 
 	return (
 		<Button
-			variant="ghost"
+			variant="help"
 			size="sm"
 			onClick={() => setTheme(isDark ? 'light' : 'dark')}
 			aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
 			title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-			className="min-h-10 min-w-10 md:min-h-8 md:min-w-0"
+			className="min-h-10 min-w-10 md:min-h-8 md:min-w-0 bg-none"
 		>
 			{isDark ? (
 				<Sun className="size-4" />

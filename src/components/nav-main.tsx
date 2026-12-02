@@ -28,6 +28,7 @@ export function NavMain({
 							asChild
 							tooltip={item.title}
 							isActive={location.pathname === item.url}
+							className='rounded-md border-l-2 text-prime hover:text-prime border-l-transparent data-[active=false]:hover:border-l-teal data-[active=false]:hover:bg-brand/15 data-[active=true]:text-teal data-[active=true]:border-l-teal data-[active=true]:bg-brand/15'
 						>
 							<Link to={item.url}>
 								{item.icon && <item.icon />}

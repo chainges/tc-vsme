@@ -215,8 +215,7 @@ const waterManagementDataValidator = v.object({
   waterWithdrawalStress: v.optional(v.number()),
   waterDischarge: v.optional(v.number()),
   waterConsumption: v.number(),
-  waterStress: v.optional(v.number()), // Legacy field
-  isB6Confidential: v.optional(v.boolean()),
+  confidentialAreas: v.optional(v.array(v.string())),
 })
 
 const resourceUseCircularEconomyDataValidator = v.object({

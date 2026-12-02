@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router"
 import { useStore } from "@tanstack/react-store"
 import { api } from "convex/_generated/api"
 import { useQuery } from "convex/react"
-import { Landmark } from "lucide-react"
 import { B11FinesPenaltiesForm } from "@/components/forms/governance/B11FinesPenaltiesForm"
 import { C8SectorInvolvementForm } from "@/components/forms/governance/C8SectorInvolvementForm"
 import { C9BoardCompositionForm } from "@/components/forms/governance/C9BoardCompositionForm"
 import { FormCard, type FormStatus } from "@/components/ui/expandable-card-simple"
+import { FormPageHeader, SectionLabel } from "@/components/ui/form-page-header"
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton"
 import { useOrgGuard } from "@/hooks/use-org-guard"
 import { yearStore } from "@/lib/year-store"
@@ -78,25 +78,27 @@ function GovernancePage() {
 	const sectorInvolvement = formSections?.sectorInvolvement
 	const boardComposition = formSections?.boardComposition
 
+	const trackedSections = [finesPenalties, ...(showComprehensiveModule ? [sectorInvolvement, boardComposition] : [])]
+	const startedCount = trackedSections.filter((s) => s && s.status !== "not_started").length
+
 	// Show loading state
 	// if (isOrgLoading || formSections === undefined) {
 	// 	return <LoadingSkeleton variant='cards' count={showComprehensiveModule ? 3 : 1} />
 	// }
 
 	return (
-		<div className='flex flex-col gap-4 px-4 pb-8 pt-7 md:px-6 lg:px-8 w-full mx-auto'>
-			<div>
-				<h1 className='flex items-center gap-2.5 text-xl font-semibold'>
-					<Landmark className='size-5 text-primary' />
-					Governance
-				</h1>
-				<p className='mt-1 text-sm text-muted-foreground'>Report your governance metrics for the organization.</p>
-			</div>
+		<div className='flex flex-col gap-2 px-4 pb-8 pt-7 md:px-6 lg:px-8 w-full mx-auto'>
+			<FormPageHeader
+				title='Governance'
+				description='Report your governance metrics for the organization.'
+				startedCount={startedCount}
+				totalCount={trackedSections.length}
+			/>
 
+			<SectionLabel dotClassName='bg-basic' label='Basic Module' count={1} />
 			{isOrgLoading || formSections === undefined ? (
-				<LoadingSkeleton variant='cards' count={showComprehensiveModule ? 3 : 1} />
+				<LoadingSkeleton variant='cards' count={1} />
 			) : (
-				<>
 					<FormCard
 						title='Fines and Penalties'
 						updatedDate={formatDate(finesPenalties?.lastModifiedAt)}
@@ -113,9 +115,15 @@ function GovernancePage() {
 					>
 						<B11FinesPenaltiesForm />
 					</FormCard>
+			)}
 
 					{showComprehensiveModule && (
 						<>
+							<SectionLabel dotClassName='bg-purple-400' label='Comprehensive Module' count={2} className='mt-4' />
+							{isOrgLoading || formSections === undefined ? (
+								<LoadingSkeleton variant='cards' count={2} />
+							) : (
+								<>
 							<FormCard
 								title='Sector Involvement'
 								updatedDate={formatDate(sectorInvolvement?.lastModifiedAt)}
@@ -151,10 +159,10 @@ function GovernancePage() {
 							>
 								<C9BoardCompositionForm />
 							</FormCard>
+								</>
+							)}
 						</>
 					)}
-				</>
-			)}
 		</div>
 	)
 }

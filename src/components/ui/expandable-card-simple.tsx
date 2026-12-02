@@ -37,12 +37,12 @@ interface FormCardProps {
 const STATUS_CONFIG: Record<FormStatus, { label: string; className: string }> =
 	{
 		not_started: {
-			label: 'Not Started',
+			label: 'Not started',
 			className:
 				'bg-gray-100 border-gray-400 text-gray-500 dark:bg-gray-800 dark:text-gray-400',
 		},
 		draft: {
-			label: 'In Progress',
+			label: 'In progress',
 			className:
 				'bg-amber-100 border-amber-600 text-amber-600 dark:bg-amber-800 dark:text-amber-300',
 		},
@@ -85,79 +85,99 @@ export function FormCard({
 	return (
 		<Card
 			className={cn(
-				"mx-auto w-full transition-all duration-300 hover:shadow-lg gap-2",
+				"mx-auto w-full gap-0 rounded-xl py-0 transition-all duration-300 hover:shadow-lg",
 				module === "Comprehensive Module" && "",
 			)}
 		>
-			<CardHeader role='button' tabIndex={0}>
-				<div className='flex w-full gap-3 flex-row items-center justify-between'>
-					{/* Left section */}
-					<div className='flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center'>
-						{/* Badges */}
-						<div className='flex shrink-0 flex-wrap items-center gap-2'>
-							<Badge variant={module === "Comprehensive Module" ? "secondary" : "default"}>{code}</Badge>
+			
 
-							{module && (
-								<Badge variant={module === "Comprehensive Module" ? "comprehensive" : "basic"}>
-									{getModuleLabel(module)}
+			<CardContent className='flex flex-col px-3 py-3 md:px-4 md:py-4'>
+				<div className='relative flex items-center justify-between gap-2'>
+				<button
+					type='button'
+					aria-label={title}
+					aria-expanded={isExpanded}
+					onClick={toggleExpand}
+					className='absolute -inset-4 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+				/>
+				<div className='flex min-w-0 flex-1 items-center gap-2 md:gap-4'>
+					<div className={cn(
+	  'flex size-6 shrink-0 items-center justify-center rounded-lg md:size-8',
+  module === 'Basic Module'
+    ? 'bg-basic/15 text-basic'
+    : 'bg-comprehensive/15 text-comprehensive'
+)}>
+						<span className='text-[10px] font-semibold md:text-xs'>{code}</span>
+					</div>
+					<div className='min-w-0 flex-1'>
+						<h3 className='break-words text-xs font-semibold text-prime md:text-sm'>{title}</h3>
+						<h4 className='flex flex-wrap items-center gap-x-1 text-[10px] text-muted-foreground md:text-xs'>
+							{STATUS_CONFIG[status].label} · Updated {updatedDate}
+							{isVolunteer && (
+								<Badge variant='volunteer' className='ml-0 px-1.5 py-0 text-[9px] md:hidden'>
+									Volunteer
 								</Badge>
 							)}
-						</div>
-
-						{/* Title and Chevron */}
-						<div
-							role='button'
-							tabIndex={0}
-							onClick={toggleExpand}
-							onKeyDown={(e) => {
-								if (e.key === "Enter" || e.key === " ") {
-									e.preventDefault()
-									toggleExpand()
-								}
-							}}
-							className=' hidden lg:flex min-w-0 cursor-pointer items-center justify-between gap-2'
-						>
-							<h3 className='min-w-0 wrap-break-word text-lg font-semibold text-secondary md:text-xl'>{title}</h3>
-
-							<ChevronRightIcon
-								className={cn("size-5 shrink-0 transition-transform duration-200 md:size-6", isExpanded && "rotate-90")}
-							/>
-						</div>
-					</div>
-
-					{/* Right section */}
-					<div className='flex shrink-0 flex-wrap items-center justify-end gap-2'>
-						{isVolunteer && <Badge variant='volunteer'>Volunteer</Badge>}
-
-						{hasHelpButton && (
-							<Button
-								type='button'
-								className='hidden h-auto min-h-9 gap-2 whitespace-normal md:inline-flex'
-								variant='outline'
-								size='default'
-								onClick={(e) => {
-									e.stopPropagation()
-									onClick()
-								}}
-								onPointerDown={(e) => e.stopPropagation()}
-							>
-								<BadgeQuestionMarkIcon className='size-5 shrink-0' />
-								<span>{buttonText}</span>
-							</Button>
-						)}
+						</h4>
 					</div>
 				</div>
-			</CardHeader>
 
-			<CardContent>
-				<div className='space-y-0'>
-					<div role='button' tabIndex={0} onClick={toggleExpand} onKeyDown={(e) => {
-								if (e.key === "Enter" || e.key === " ") {
-									e.preventDefault()
-									toggleExpand()
-								}
-							}} className='flex items-center lg:hidden justify-between'>
-						<h3 className='min-w-0 wrap-break-word cursor-pointer text-lg font-semibold text-secondary md:text-xl'>{title}</h3>
+				<div className='flex shrink-0 items-center gap-2'>
+					{isVolunteer && <Badge variant='volunteer' className='hidden md:inline-flex'>Volunteer</Badge>}
+					{hasHelpButton && (
+						<Button
+							type='button'
+							variant='help'
+							size='sm'
+							className='relative h-6 px-2 text-[10px] md:h-8 md:px-3 md:text-xs'
+							onClick={(e) => {
+								e.stopPropagation()
+								onClick()
+							}}
+							onPointerDown={(e) => e.stopPropagation()}
+						>
+							{/* <BadgeQuestionMarkIcon className='size-5 shrink-0' /> */}
+							<span>{buttonText}</span>
+						</Button>
+					)}
+					<ChevronRightIcon
+						className={cn("size-4 shrink-0 text-mute transition-transform duration-200", isExpanded && "rotate-90")}
+					/>
+				</div>
+				</div>
+				<motion.div
+					initial={false}
+					animate={{
+						height: isExpanded ? "auto" : 0,
+						opacity: isExpanded ? 1 : 0,
+					}}
+					transition={{ type: "spring", stiffness: 300, damping: 30 }}
+					className='overflow-hidden'
+				>
+					<div ref={contentRef} className='mt-4 border-t border-border pb-4'>
+						{/* Children kept mounted to preserve Convex subscriptions */}
+						<div className='space-y-4 pt-6'>
+							<div className='space-y-2'>{children}</div>
+						</div>
+					</div>
+				</motion.div>
+
+				{/* <div className='space-y-0'>
+					<div
+						role='button'
+						tabIndex={0}
+						onClick={toggleExpand}
+						onKeyDown={(e) => {
+							if (e.key === "Enter" || e.key === " ") {
+								e.preventDefault()
+								toggleExpand()
+							}
+						}}
+						className='flex items-center lg:hidden justify-between'
+					>
+						<h3 className='min-w-0 wrap-break-word text-lg font-semibold text-secondary md:text-xl'>
+							{title}
+						</h3>
 						<ChevronRightIcon
 							className={cn(
 								"h-4 w-4 md:h-6 md:w-6 shrink-0 transition-transform duration-200",
@@ -166,26 +186,11 @@ export function FormCard({
 						/>
 					</div>
 
-					<motion.div
-						initial={false}
-						animate={{
-							height: isExpanded ? "auto" : 0,
-							opacity: isExpanded ? 1 : 0,
-						}}
-						transition={{ type: "spring", stiffness: 300, damping: 30 }}
-						className='overflow-hidden'
-					>
-						<div ref={contentRef} className='pb-4'>
-							{/* Children kept mounted to preserve Convex subscriptions */}
-							<div className='space-y-4 pt-2'>
-								<div className='space-y-2'>{children}</div>
-							</div>
-						</div>
-					</motion.div>
-				</div>
+					
+				</div> */}
 			</CardContent>
 
-			<CardFooter className='flex items-center gap-2'>
+			{/* <CardFooter className='flex items-center gap-2'>
 				<Badge variant='secondary' className={STATUS_CONFIG[status].className}>
 					{status === "draft" ? <CircleDashed /> : <Check className='font-extrabold! shrink-0 mr-1' />}
 
@@ -194,7 +199,7 @@ export function FormCard({
 				<div className='ml-auto lg:ml-4 text-right wrap-break-word text-xs md:text-sm text-muted-foreground'>
 					Updated: {updatedDate}
 				</div>
-			</CardFooter>
+			</CardFooter> */}
 		</Card>
 	)
 }

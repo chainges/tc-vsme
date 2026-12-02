@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
 	Table,
 	TableBody,
@@ -19,6 +19,7 @@ import {
 import { useScope3Form } from './-hooks'
 
 import type { BaseYearEmissionsData, EmissionRow } from './-schemas'
+import { ScopeLockedState } from './-scope-locked-state'
 import { getScope3CategoryProportions } from './-utils'
 
 const SCOPE3_CATEGORIES = [
@@ -53,6 +54,7 @@ interface Scope3TabProps {
 		| undefined
 	baseScope3Value: number
 	baseYearEmissionsData: BaseYearEmissionsData | null | undefined
+	onGoToMain: () => void
 }
 
 export function Scope3Tab({
@@ -61,6 +63,7 @@ export function Scope3Tab({
 	existingTargets,
 	baseScope3Value,
 	baseYearEmissionsData,
+	onGoToMain,
 }: Scope3TabProps) {
 	const { AppForm, AppField } = scope3Form
 
@@ -104,17 +107,15 @@ export function Scope3Tab({
 
 	return (
 		<motion.div variants={itemVariants} transition={{ type: 'tween' }}>
-			<Card className="mb-8">
-				<CardHeader>
-					<CardTitle className="text-primary font-bold">Scope 3 Targets Summary</CardTitle>
+			<Card className='mb-8 gap-0 overflow-hidden rounded-xl border-border py-0 shadow-none'>
+				<CardHeader className='gap-1 border-b border-border px-4 py-4 md:px-6'>
+					<CardTitle className='text-md md:text-lg font-bold text-prime'>Scope 3 targets summary</CardTitle>
+					<CardDescription className="text-sm md:text-sm text-mute">Indirect emissions from the value chain</CardDescription>
 				</CardHeader>
-				<CardContent>
+				<CardContent className='p-0'>
 					{!existingTargets?.projections ||
 					existingTargets.projections.length === 0 ? (
-						<div className="rounded-md bg-muted p-4 text-sm text-muted-foreground border">
-							Please set your Base Year and global emissions targets in the Main
-							tab first before setting scope-specific targets.
-						</div>
+						<ScopeLockedState onGoToMain={onGoToMain} />
 					) : (
 						<AppForm>
 							<form

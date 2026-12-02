@@ -3,16 +3,16 @@ import { OrganizationSwitcher } from '@clerk/react'
 import { Link } from '@tanstack/react-router'
 
 import {
-	LayoutDashboard,
 	ClipboardList,
-	Leaf,
-	Users,
-	Scale,
 	Cloud,
-	Target,
 	FileCode2,
 	FileText,
+	LayoutDashboard,
+	Leaf,
+	Scale,
 	Settings,
+	Target,
+	Users,
 } from "lucide-react"
 // import * as React from 'react'
 
@@ -159,10 +159,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 					appearance={{
 						elements: {
 							rootBox:
-								'flex w-full items-center border-b border-sidebar-border pb-2',
+								'flex w-full items-center border-b border-border pb-2',
 							organizationSwitcherTrigger:
-								'flex w-full justify-start items-center hover:bg-sidebar-accent hover:text-sidebar-accent-foreground p-2 rounded-md transition-colors',
-							organizationSwitcherTriggerIcon: 'ml-auto shrink-0 w-5 h-5',
+								'flex w-full justify-start text-prime bg-background border border-border items-center hover:bg-card hover:text-prime p-2 rounded-md transition-colors',
+							organizationSwitcherTriggerIcon: 'ml-auto text-prime shrink-0 w-5 h-5',
 						},
 					}}
 				/>
@@ -174,7 +174,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 				{/* <NavProjects projects={data.projects} /> */}
 			</SidebarContent>
 			<SidebarFooter>
-				<Link to="/demo">Demo</Link>
+				{/* <Link to="/demo">Demo</Link> */}
 				<NavUser />
 			</SidebarFooter>
 			<SidebarRail />

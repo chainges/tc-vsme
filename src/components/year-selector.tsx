@@ -30,30 +30,28 @@ export function YearSelector() {
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
 						<SidebarMenuButton
-							size="lg"
-							className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+							size='lg'
+							className='data-[state=open]:bg-card border border-border hover:bg-card text-prime hover:text-prime cursor-pointer bg-card data-[state=open]:text-prime'
 						>
-							<div className="text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-								<Calendar className="size-6 text-sky-600" />
+							<div className='flex aspect-square bg-basic/15 p-1 size-8 items-center justify-center rounded-lg'>
+								<Calendar className='size-6 text-basic' />
 							</div>
 							{!isCollapsed && (
-								<div className="grid flex-1 text-left text-sm leading-tight">
-									<span className="truncate font-medium">Reporing Year</span>
-									<span className="truncate text-xs">{selectedYear}</span>
+								<div className='grid flex-1 text-left text-sm leading-tight'>
+									<span className='truncate font-medium'>Reporing Year</span>
+									<span className='truncate text-xs'>{selectedYear}</span>
 								</div>
 							)}
-							{!isCollapsed && <ChevronDown className="ml-auto size-4" />}
+							{!isCollapsed && <ChevronDown className='ml-auto size-4' />}
 						</SidebarMenuButton>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent
-						className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-						align="start"
-						side={isMobile ? 'bottom' : 'right'}
+						className='w-(--radix-dropdown-menu-trigger-width) min-w-56 bg-background shadow-2xl rounded-lg'
+						align='start'
+						side={isMobile ? "bottom" : "right"}
 						sideOffset={4}
 					>
-						<DropdownMenuLabel className="text-muted-foreground text-xs">
-							Select Year
-						</DropdownMenuLabel>
+						<DropdownMenuLabel className='text-prime text-xs border-b border-b-border'>Select Year</DropdownMenuLabel>
 						{AVAILABLE_YEARS.map((year) => (
 							<DropdownMenuItem
 								key={year}
@@ -63,17 +61,13 @@ export function YearSelector() {
 										selectedYear: year,
 									}))
 								}
-								className="gap-2 p-2"
+								className='gap-2 p-2 focus:bg-basic/15 cursor-pointer border-b border-b-border'
 							>
-								<div className="flex size-6 items-center justify-center rounded-md border">
-									<Calendar className="size-3.5 shrink-0" />
+								<div className='flex size-6 items-center justify-center rounded-md bg-basic/15'>
+									<Calendar className='size-3.5 shrink-0 text-basic' />
 								</div>
-								{year}
-								{year === selectedYear && (
-									<span className="ml-auto text-xs text-muted-foreground">
-										✓
-									</span>
-								)}
+								<span className="text-prime">{year}</span>
+								{year === selectedYear && <span className='ml-auto text-xs text-basic'>✓</span>}
 							</DropdownMenuItem>
 						))}
 					</DropdownMenuContent>

@@ -2,7 +2,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useStore } from '@tanstack/react-store'
 import { api } from 'convex/_generated/api'
 import { useQuery } from 'convex/react'
-import { UsersRound } from 'lucide-react'
 import { B8WorkforceForm } from '@/components/forms/social/B8Form'
 import { B9HealthSafetyForm } from '@/components/forms/social/B9Form'
 import { B10CompensationForm } from '@/components/forms/social/B10Form'
@@ -14,6 +13,7 @@ import {
 	FormCard,
 	type FormStatus,
 } from '@/components/ui/expandable-card-simple'
+import { FormPageHeader, SectionLabel } from '@/components/ui/form-page-header'
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
 import { useOrgGuard } from '@/hooks/use-org-guard'
 import { yearStore } from '@/lib/year-store'
@@ -96,23 +96,31 @@ function SocialPage() {
 	const humanRightsPolicies = formSections?.humanRightsPolicies
 	const seriousHumanRightsIncidents = formSections?.seriousHumanRightsIncidents
 
+	const trackedSections = [
+		workforce,
+		healthSafety,
+		compensationCollective,
+		...(showComprehensiveModule ? [additionalWorkforce, humanRightsPolicies, seriousHumanRightsIncidents] : []),
+	]
+	const startedCount = trackedSections.filter((s) => s && s.status !== 'not_started').length
+
 	// Show loading state
 	// if (isOrgLoading || formSections === undefined) {
 	// 	return <LoadingSkeleton variant='cards' count={showComprehensiveModule ? 6 : 3} />
 	// }
 
 	return (
-		<div className='flex flex-col gap-4 md:grid-cols-1 px-4 pb-8 pt-7 md:px-6 lg:px-8 w-full mx-auto'>
-			<div>
-				<h1 className='flex items-center gap-2.5 text-xl font-semibold'>
-					<UsersRound className='size-5 text-primary' />
-					Social Reporting
-				</h1>
-				<p className='mt-1 text-sm text-muted-foreground'>Workforce and social impact metrics</p>
-			</div>
+		<div className='flex flex-col gap-2 md:grid-cols-1 px-4 pb-8 pt-7 md:px-6 lg:px-8 w-full mx-auto'>
+			<FormPageHeader
+				title='Social Reporting'
+				description='Workforce and social impact metrics'
+				startedCount={startedCount}
+				totalCount={trackedSections.length}
+			/>
 
+			<SectionLabel dotClassName='bg-basic' label={m["general.basicModule"]()} count={3} />
 			{isOrgLoading || formSections === undefined ? (
-				<LoadingSkeleton variant='cards' count={showComprehensiveModule ? 6 : 3} />
+				<LoadingSkeleton variant='cards' count={3} />
 			) : (
 				<>
 					<FormCard
@@ -167,6 +175,8 @@ function SocialPage() {
 					>
 						<B10CompensationForm totalEmployees={totalEmployees} />
 					</FormCard>
+				</>
+			)}
 
 					{/* <FormCard
 				title="Arbeid-privatliv-balanse"
@@ -188,6 +198,16 @@ function SocialPage() {
 
 					{showComprehensiveModule && (
 						<>
+							<SectionLabel
+								dotClassName='bg-purple-400'
+								label={m["general.comprehensiveModule"]()}
+								count={3}
+								className='mt-4'
+							/>
+							{isOrgLoading || formSections === undefined ? (
+								<LoadingSkeleton variant='cards' count={3} />
+							) : (
+								<>
 							<FormCard
 								title={m["social.C5.title"]()}
 								updatedDate={formatDate(additionalWorkforce?.lastModifiedAt)}
@@ -241,10 +261,10 @@ function SocialPage() {
 							>
 								<C7SeriousHumanRightsForm />
 							</FormCard>
+								</>
+							)}
 						</>
 					)}
-				</>
-			)}
 		</div>
 	)
 }

@@ -2,7 +2,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useStore } from '@tanstack/react-store'
 import { api } from 'convex/_generated/api'
 import { useQuery } from 'convex/react'
-import { Sprout } from 'lucide-react'
 import { useState } from 'react'
 import { B3EnergyEmissionsForm } from '@/components/forms/b3-energy-emissions'
 import { B4PollutionForm } from '@/components/forms/b4-pollution-form'
@@ -16,6 +15,7 @@ import {
 	FormCard,
 	type FormStatus,
 } from '@/components/ui/expandable-card-simple'
+import { FormPageHeader, SectionLabel } from '@/components/ui/form-page-header'
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
 import { useOrgGuard } from '@/hooks/use-org-guard'
 import { yearStore } from '@/lib/year-store'
@@ -118,6 +118,16 @@ function EnvironmentalPage() {
 	//const scope3Emissions = formSections?.scope3Emissions
 	const climateRiskAnalysis = formSections?.climateRiskAnalysis
 
+	const trackedSections = [
+		energyEmissions,
+		pollution,
+		biodiversity,
+		waterManagement,
+		resourceUseCircularEconomy,
+		...(showComprehensiveModule ? [targetsData ? { status: 'submitted' } : undefined, climateRiskAnalysis] : []),
+	]
+	const startedCount = trackedSections.filter((s) => s && s.status !== 'not_started').length
+
 	// Show loading state
 	// if (
 	// 	isOrgLoading ||
@@ -128,17 +138,17 @@ function EnvironmentalPage() {
 	// }
 
 	return (
-		<div className='flex flex-col gap-4 md:grid-cols-1 px-4 pb-8 pt-7 md:px-6 lg:px-8 w-full mx-auto'>
-			<div>
-				<h1 className='flex items-center gap-2.5 text-xl font-semibold'>
-					<Sprout className='size-5 text-primary' />
-					{m["environmental.title"]()}
-				</h1>
-				<p className='mt-1 text-sm text-muted-foreground'>{m["environmental.description"]()}</p>
-			</div>
+		<div className='flex flex-col gap-2 md:grid-cols-1 px-4 pb-8 pt-7 md:px-6 lg:px-8 w-full mx-auto'>
+			<FormPageHeader
+				title={m["environmental.title"]()}
+				description={m["environmental.description"]()}
+				startedCount={startedCount}
+				totalCount={trackedSections.length}
+			/>
 
+			<SectionLabel dotClassName='bg-basic' label={m["general.basicModule"]()} count={5} />
 			{isOrgLoading || formSections === undefined || generalCompanyInfo === undefined ? (
-				<LoadingSkeleton variant='cards' count={showComprehensiveModule ? 7 : 5} />
+				<LoadingSkeleton variant='cards' count={5} />
 			) : (
 				<>
 					<FormCard
@@ -234,6 +244,8 @@ function EnvironmentalPage() {
 					>
 						<B7ResourceUseCircularEconomyForm />
 					</FormCard>
+				</>
+			)}
 
 					<HelpSheet
 						open={isCircularHelpOpen}
@@ -282,6 +294,16 @@ function EnvironmentalPage() {
 
 					{showComprehensiveModule && (
 						<>
+							<SectionLabel
+								dotClassName='bg-purple-400'
+								label={m["general.comprehensiveModule"]()}
+								count={2}
+								className='mt-4'
+							/>
+							{isOrgLoading || formSections === undefined || generalCompanyInfo === undefined ? (
+								<LoadingSkeleton variant='cards' count={2} />
+							) : (
+								<>
 							<FormCard
 								title={m["environmental.C3.title"]()}
 								updatedDate={formatDate(targetsData?.lastModifiedAt)}
@@ -312,10 +334,10 @@ function EnvironmentalPage() {
 							>
 								<C4ClimateRiskForm />
 							</FormCard>
+								</>
+							)}
 						</>
 					)}
-				</>
-			)}
 		</div>
 	)
 }

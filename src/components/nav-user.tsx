@@ -43,7 +43,7 @@ export function NavUser() {
           className={
             isCollapsed
               ? 'flex justify-center px-2 py-1.5'
-              : 'flex items-center gap-2 px-2 py-1.5 bg-accent rounded-sm'
+              : 'flex items-center gap-2 px-2 py-1.5 bg-card border border-border rounded-sm'
           }
         >
           <UserButton
@@ -55,10 +55,10 @@ export function NavUser() {
           />
           {!isCollapsed && (
             <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">
+              <span className="truncate font-medium text-prime">
                 {user.fullName || user.username || 'User'}
               </span>
-              <span className="truncate text-xs text-muted-foreground">
+              <span className="truncate text-xs text-mute">
                 {user.primaryEmailAddress?.emailAddress || ''}
               </span>
             </div>
