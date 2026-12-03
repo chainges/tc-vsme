@@ -41,6 +41,8 @@ export function MainTab({
 	existingTargets,
 }: MainTabProps) {
 	const { AppForm, AppField } = form
+	const baseProjection = existingTargets?.projections?.find((row) => row.isBaseYear)
+	const targetProjection = existingTargets?.projections?.find((row) => row.isTargetYear)
 
 	useEffect(() => {
 		if (
@@ -253,11 +255,14 @@ export function MainTab({
 
 			{/* Emissions Projection Table */}
 			<motion.div variants={itemVariants} transition={{ type: 'tween' }}>
-				<Card>
-					<CardHeader>
-						<CardTitle>Emission Reduction Trajectory (Table)</CardTitle>
+				<Card className="gap-0 rounded-lg py-4">
+					<CardHeader className="px-4">
+						<CardTitle className="text-base">Emission reduction trajectory</CardTitle>
+						<p className="text-xs text-muted-foreground">
+							Planned emissions in tCO2e{baseProjection && targetProjection ? `, ${baseProjection.year} base year to ${targetProjection.year} target` : ''}
+						</p>
 					</CardHeader>
-					<CardContent>
+					<CardContent className="px-4 pt-3">
 						{existingTargets?.projections &&
 						existingTargets.projections.length > 0 ? (
 							<EmissionsTable data={existingTargets.projections} />

@@ -174,7 +174,7 @@ const pollutionDataValidator = v.object({
   reportingPollution: v.optional(v.boolean()),
   publiclyAvailableDisclosure: v.optional(v.boolean()),
   urlOrLinkToPubliclyAvailableDisclosure: v.optional(v.string()),
-  isB4Confidential: v.optional(v.boolean()),
+  confidentialAreas: v.optional(v.array(v.string())),
   pollutants: v.array(
     v.object({
       id: v.string(),
@@ -342,7 +342,7 @@ const healthSafetyDataValidator = v.object({
   sicknessAbsencePercentage: v.optional(v.number()),
   hmsTraining: v.optional(v.number()),
   anyAdditionalInfo: v.optional(v.string()),
-  isB9Confidential: v.optional(v.boolean()),
+  confidentialAreas: v.optional(v.array(v.string())),
 })
 
 const compensationCollectiveDataValidator = v.object({
@@ -355,7 +355,7 @@ const compensationCollectiveDataValidator = v.object({
   collectiveBargainingShare: v.optional(v.number()),
   genderPayGap: v.optional(v.number()),
   minimumWageLiability: v.boolean(),
-  isB10Confidential: v.optional(v.boolean()),
+  confidentialAreas: v.optional(v.array(v.string())),
 })
 
 const workLifeBalanceDataValidator = v.object({
@@ -456,7 +456,7 @@ const finesPenaltiesDataValidator = v.object({
       v.literal('GBP'),
     ),
   ),
-  isB11Confidential: v.optional(v.boolean()),
+  confidentialAreas: v.optional(v.array(v.string()))
 })
 
 const sectorInvolvementDataValidator = v.object({

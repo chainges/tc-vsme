@@ -98,7 +98,7 @@ export function AppHeader({
 						/>
 					</output>
 				)}
-				{reportStatus && (
+				{reportStatus && reportStatus !== 'completed' && reportStatus !== 'failed' && (
 					<XbrlGenerationProgress
 						generationStatus={reportStatus}
 						isGenerating={

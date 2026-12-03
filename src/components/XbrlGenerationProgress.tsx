@@ -41,29 +41,22 @@ export default function XbrlGenerationProgress({
 				<Button
 					aria-label={`XBRL generation status: ${generationStatus}`}
 					title="XBRL generation status"
-					variant="outline"
+					variant="help"
 					className="h-9 gap-2 px-2.5 capitalize"
 				>
-					{isGenerating ? (
+					
 						<LoaderCircle
 							aria-hidden="true"
 							className="size-4 animate-spin motion-reduce:animate-none"
 						/>
-					) : generationStatus === 'failed' ? (
-						<TriangleAlert
-							aria-hidden="true"
-							className="size-4 text-destructive"
-						/>
-					) : (
-						<Check aria-hidden="true" className="size-4 text-primary" />
-					)}
+					
 					<span className="hidden sm:inline">{generationStatus}</span>
 				</Button>
 			</PopoverTrigger>
 			<PopoverContent
 				align="end"
 				sideOffset={12}
-				className="w-[min(340px,calc(100vw-24px))] p-0 shadow-xl border-border dark:bg-sidebar-active dark:border-success/35"
+				className="w-[min(340px,calc(100vw-24px))] ml-5 p-0 border-border bg-card shadow-2xl"
 			>
 				<div className="px-4 py-4">
 					<div className="flex items-start gap-3">
@@ -71,7 +64,7 @@ export default function XbrlGenerationProgress({
 							{isGenerating ? (
 								<LoaderCircle
 									aria-hidden="true"
-									className="size-4 animate-spin motion-reduce:animate-none"
+									className="size-4 animate-spin motion-reduce:animate-none text-success"
 								/>
 							) : generationStatus === 'failed' ? (
 								<TriangleAlert
@@ -83,7 +76,7 @@ export default function XbrlGenerationProgress({
 							)}
 						</span>
 						<div className="min-w-0 flex-1">
-							<h2 className="text-sm font-semibold">
+							<h2 className="text-md font-semibold">
 								{generationStatus === 'failed'
 									? 'Generation encountered an error'
 									: generationStatus === 'completed'
@@ -105,7 +98,10 @@ export default function XbrlGenerationProgress({
 							variant="ghost"
 							size="icon"
 							className="-mr-2 -mt-2 size-8 shrink-0 text-muted-foreground hover:bg-sidebar-active hover:text-white cursor-pointer!"
-							onClick={onClose}
+							onClick={() => {
+								setOpen(false)
+								onClose()
+							}}
 						>
 							<X aria-hidden="true" className="size-4" />
 						</Button>
@@ -157,7 +153,7 @@ export default function XbrlGenerationProgress({
 													) : isCurrent && isGenerating ? (
 														<LoaderCircle
 															aria-hidden="true"
-															className="size-3.5 animate-spin text-primary motion-reduce:animate-none"
+															className="size-3.5 animate-spin text-success motion-reduce:animate-none"
 														/>
 													) : (
 														<span
@@ -178,6 +174,17 @@ export default function XbrlGenerationProgress({
 										)
 									})}
 								</ol>
+
+								<div className="mt-3 border-t border-t-border flex justify-end  pt-2">
+									<Button
+										variant="help"
+										onClick={() => setOpen(false)}
+									>
+										Hide
+									</Button>
+								</div>
+
+
 							</>
 						)}
 				</div>
@@ -203,6 +210,8 @@ export default function XbrlGenerationProgress({
 					</>
 				) : null}
 			</PopoverContent>
+
+			
 		</Popover>
 	)
 }

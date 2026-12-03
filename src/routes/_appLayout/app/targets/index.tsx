@@ -81,7 +81,7 @@ function TargetsPage() {
 	const hasTargetsSetup = Boolean(existingTargets?.projections?.length)
 
 	return (
-		<div className='mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 py-5 sm:px-4 md:gap-8 md:p-6 lg:px-8'>
+		<div className='flex w-full flex-col gap-6 px-1 py-5 sm:px-4 md:gap-8 md:p-6 lg:px-8'>
 			<div className='flex items-center gap-3'>
 				
 				<div className='min-w-0'>

@@ -49,6 +49,13 @@ function RouteComponent() {
 	)
 
 	const labelStyle = { color: 'var(--foreground)' }
+	const tooltipStyle = {
+		backgroundColor: 'var(--background)',
+		borderColor: 'var(--border)',
+		borderWidth: 1,
+		shadow: true,
+		style: { color: 'var(--foreground)' },
+	}
 
 	const chartOptions: HighchartsOptionsType = {
 		chart: {
@@ -69,11 +76,13 @@ function RouteComponent() {
 			{
 				type: 'column',
 				name: 'Location based scope 2',
+				borderWidth: 0,
 				data: locationBasedData,
 			},
 		],
 		credits: { enabled: false },
 		legend: { enabled: false },
+		tooltip: tooltipStyle,
 	}
 
 	const latest = allEmissions?.[String(selectedYear)]
@@ -127,10 +136,10 @@ function RouteComponent() {
 								labels: { enabled: false },
 								gridLineWidth: 0,
 							},
-							series: [{ type: 'column', data: miniData, name: label }],
+							series: [{ type: 'column', data: miniData, name: label, borderWidth: 0 }],
 							credits: { enabled: false },
 							legend: { enabled: false },
-							tooltip: { pointFormat: '<b>{point.y}</b> tCO₂e' },
+							tooltip: { ...tooltipStyle, pointFormat: '<b>{point.y}</b> tCO₂e' },
 						}
 						return (
 							<Card key={key}>
@@ -141,7 +150,7 @@ function RouteComponent() {
 									<p className="text-2xl font-semibold">
 										{value !== undefined ? value.toLocaleString() : '—'}
 									</p>
-									<p className="text-xs text-muted-foreground">tCO₂e</p>
+									<p className="text-xs text-mute">tCO₂e</p>
 									<HighchartsReact options={miniOptions} />
 								</CardContent>
 							</Card>

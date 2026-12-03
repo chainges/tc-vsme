@@ -15,6 +15,14 @@ describe('LoadingSkeleton', () => {
 		expect(screen.getByRole('status').querySelectorAll('[data-loading-item]')).toHaveLength(4)
 	})
 
+	it('renders section placeholders in a responsive grid', () => {
+		const { container } = render(<LoadingSkeleton count={4} variant='section' />)
+		const grid = container.firstElementChild
+		expect(grid?.classList.contains('grid')).toBe(true)
+		expect(grid?.classList.contains('sm:grid-cols-2')).toBe(true)
+		expect(grid?.querySelectorAll('[data-loading-item]')).toHaveLength(4)
+	})
+
 	it('renders six report row placeholders', () => {
 		render(<LoadingSkeleton count={6} variant='reports' />)
 		expect(screen.getByRole('status').querySelectorAll('[data-loading-item]')).toHaveLength(6)

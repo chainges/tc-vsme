@@ -102,7 +102,7 @@ function GeneralPage() {
 	// }
 
 	return (
-		<div className='flex flex-col gap-2 md:grid-cols-1 px-1.5 pb-8 pt-7 md:px-6 lg:px-8 w-full mx-auto'>
+		<div className='flex flex-col gap-2 md:grid-cols-1 px-1 pb-8 pt-7 md:px-6 lg:px-8 w-full mx-auto'>
 			<FormPageHeader
 				title={m["general.generalInformation"]()}
 				description={m["general.generalInformationDescription"]()}

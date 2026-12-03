@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppHeader } from '../AppHeader'
+
+afterEach(cleanup)
 
 vi.mock('@clerk/tanstack-react-start', () => ({
 	UserButton: () => <div data-testid="user-button" />,
@@ -49,17 +51,11 @@ describe('AppHeader', () => {
 		expect(screen.getByTestId('user-button')).toBeTruthy()
 	})
 
-	it('shows report progress and opens its result', () => {
-		const onViewResult = vi.fn()
-		render(
-			<AppHeader
-				pathname="/app"
-				reportStatus="completed"
-				onViewResult={onViewResult}
-			/>,
-		)
-		fireEvent.click(screen.getByRole('button', { name: 'completed' }))
-		expect(onViewResult).toHaveBeenCalledOnce()
+	it.each(['completed', 'failed'] as const)('hides report progress when %s', (status) => {
+		const { rerender } = render(<AppHeader pathname="/app" reportStatus="processing" onViewResult={vi.fn()} />)
+		expect(screen.getByRole('button', { name: 'processing' })).toBeTruthy()
+		rerender(<AppHeader pathname="/app" reportStatus={status} onViewResult={vi.fn()} />)
+		expect(screen.queryByRole('button', { name: status })).toBeNull()
 	})
 
 	it('shows the report loading error', () => {

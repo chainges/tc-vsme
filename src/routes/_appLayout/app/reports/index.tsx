@@ -54,24 +54,24 @@ function RouteComponent() {
 			<div className='mx-auto px-4 pb-8 pt-7 md:px-6 lg:px-8'>
 				<div className='mb-6 flex flex-wrap items-end justify-between gap-3'>
 					<div>
-						<h1 className='flex items-center gap-2.5 text-xl font-semibold'>
-							<FileText className='size-5 text-primary' />
+						<h1 className='flex items-center gap-2.5 text-xl lg:text-2xl font-bold'>
+							<FileText className='size-5 text-brand' />
 							Reports
 						</h1>
-						<p className='mt-1 text-sm text-muted-foreground'>Your generated sustainability reports</p>
+						<p className='mt-1 text-sm lg:text-md text-mute'>Your generated sustainability reports</p>
 					</div>
-					{reports !== undefined && <span className='flex items-center gap-2 text-xs font-medium text-primary'>
+					{reports !== undefined && <span className='flex items-center gap-2 text-xs lg:text-md font-medium text-teal'>
 						<CheckCircle2 className='size-4' />
 						{sortedReports?.length ?? 0} available
 					</span>}
 				</div>
 
 				<section aria-label='Available reports' className='border-y border-border'>
-					<div className='hidden grid-cols-[minmax(0,1fr)_120px_150px_210px] items-center gap-4 border-b border-border px-4 py-3 text-xs font-medium text-muted-foreground lg:grid'>
-						<span>Report</span>
-						<span>Format</span>
-						<span>Last updated</span>
-						<span className='text-right'>Actions</span>
+					<div className='hidden grid-cols-[minmax(0,1fr)_120px_150px_210px] items-center gap-4 border-b border-border px-4 py-3 text-prime lg:grid'>
+						<span className='lg:text-sm font-bold'>Report</span>
+						<span className='lg:text-sm font-bold'>Format</span>
+						<span className='lg:text-sm font-bold'>Last updated</span>
+						<span className='text-right lg:text-sm font-bold'>Actions</span>
 					</div>
 					{reports === undefined ? (
 						<LoadingSkeleton variant='reports' count={6} />
@@ -108,7 +108,7 @@ function RouteComponent() {
 										<span className='pl-12 text-xs text-muted-foreground lg:pl-0'>XBRL</span>
 										<span className='pl-12 text-xs text-muted-foreground lg:pl-0'>{formatReportDate(lastUpdated)}</span>
 										<div className='flex items-center gap-2 pl-12 lg:justify-end lg:pl-0'>
-											<Button type='button' variant='outline' size='sm' className='h-9 gap-2' disabled={downloadingReports.has(report._id)} onClick={() => handleDownload(report._id, report.storage?.objectKey ?? '')}>
+											<Button type='button' variant='help' size='sm' className='h-9 gap-2' disabled={downloadingReports.has(report._id)} onClick={() => handleDownload(report._id, report.storage?.objectKey ?? '')}>
 												{downloadingReports.has(report._id) ? <Loader2 className='size-4 animate-spin' /> : <ArrowDownToLine className='size-4' />}
 												{downloadingReports.has(report._id) ? 'Downloading...' : 'Download'}
 											</Button>

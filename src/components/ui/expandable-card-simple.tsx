@@ -110,8 +110,8 @@ export function FormCard({
 						<span className='text-[10px] font-semibold md:text-xs'>{code}</span>
 					</div>
 					<div className='min-w-0 flex-1'>
-						<h3 className='break-words text-xs font-semibold text-prime md:text-sm'>{title}</h3>
-						<h4 className='flex flex-wrap items-center gap-x-1 text-[10px] text-muted-foreground md:text-xs'>
+						<h3 className='break-words text-md font-semibold text-prime md:text-lg'>{title}</h3>
+						<h4 className='flex flex-wrap items-center gap-x-1 text-[10px] text-muted-foreground md:text-md'>
 							{STATUS_CONFIG[status].label} · Updated {updatedDate}
 							{isVolunteer && (
 								<Badge variant='volunteer' className='ml-0 px-1.5 py-0 text-[9px] md:hidden'>
@@ -152,7 +152,7 @@ export function FormCard({
 						opacity: isExpanded ? 1 : 0,
 					}}
 					transition={{ type: "spring", stiffness: 300, damping: 30 }}
-					className='overflow-hidden'
+					className='relative overflow-hidden'
 				>
 					<div ref={contentRef} className='mt-4 border-t border-border pb-4'>
 						{/* Children kept mounted to preserve Convex subscriptions */}

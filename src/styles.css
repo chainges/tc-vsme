@@ -28,6 +28,7 @@ code {
   --prime: #0F172A;
   --brand: #0D9488;
   --teal: #0F766E;
+  --danger: #dc2626;
 
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
@@ -138,6 +139,7 @@ code {
   --prime: #F1F5F9;
   --brand: #0D9488;
   --teal: #2DD4BF;
+  --danger: #f87171;
 
   --background: #020617;
   --foreground: oklch(0.9761 0 0);
@@ -237,6 +239,7 @@ code {
   --color-basic: var(--basic);
   --color-prime: var(--prime);
   --color-mute: var(--mute);
+  --color-danger: var(--danger);
   --color-comprehensive: var(--comprehensive);
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -13,8 +13,8 @@ export function DisclosureCardSkeleton({ isComprehensive = false, className }: D
 			className={cn(
 				"flex h-18 w-full flex-row items-center gap-3.5",
 				"rounded-xl px-4 py-0 shadow-none",
-				"border-slate-200 bg-slate-50",
-				"dark:border-[#1e293b] dark:bg-[#0f172a]",
+				"from-slate-200 via-slate-100 to-slate-200",
+				"dark:from-slate-800 dark:via-slate-700 dark:to-slate-800",
 				className,
 			)}
 			aria-hidden='true'

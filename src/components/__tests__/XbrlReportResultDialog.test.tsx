@@ -78,6 +78,33 @@ describe('XbrlReportResultDialog', () => {
 		expect((screen.getByRole('button', { name: 'Report bug' }) as HTMLButtonElement).disabled).toBe(false)
 	})
 
+	it('shows the failed report year and dismisses from the header', () => {
+		const onOpenChange = vi.fn()
+		render(<XbrlReportResultDialog status="failed" reportId="report-123" reportingYear={2025} open onOpenChange={onOpenChange} />)
+		expect(screen.getByText('XBRL · FY2025')).toBeTruthy()
+		fireEvent.click(screen.getByRole('button', { name: 'Dismiss report result' }))
+		expect(onOpenChange).toHaveBeenCalledWith(false)
+	})
+
+	it('keeps bug reporting available in the redesigned failure dialog', async () => {
+		vi.mocked(reportXbrlBug).mockResolvedValue({ status: 'ok', accessKey: 'test-key', message: 'report details' })
+		vi.stubGlobal('fetch', vi.fn()
+			.mockResolvedValueOnce(new Response(JSON.stringify({ success: false })))
+			.mockResolvedValueOnce(new Response(JSON.stringify({ success: true }))))
+		render(<XbrlReportResultDialog status="failed" reportId="report-123" reportingYear={2025} open onOpenChange={vi.fn()} />)
+		fireEvent.click(screen.getByRole('button', { name: 'Report bug' }))
+		expect(await screen.findByText(/could not send/i)).toBeTruthy()
+		fireEvent.click(screen.getByRole('button', { name: 'Report bug' }))
+		expect(await screen.findByText('Issue reported to the team.')).toBeTruthy()
+		expect(reportXbrlBug).toHaveBeenCalledWith({ data: { reportId: 'report-123' } })
+	})
+
+	it('keeps the download action in the redesigned completed dialog', () => {
+		render(<XbrlReportResultDialog status="completed" reportId="report-123" downloadUrl="https://storage.example.test/report.xbrl" open onOpenChange={vi.fn()} />)
+		expect(screen.getByRole('link', { name: 'Download report' }).getAttribute('href')).toBe('https://storage.example.test/report.xbrl')
+		expect(screen.queryByRole('button', { name: 'Report bug' })).toBeNull()
+	})
+
 	it('allows the user to close the result dialog', () => {
 		const onOpenChange = vi.fn()
 		render(

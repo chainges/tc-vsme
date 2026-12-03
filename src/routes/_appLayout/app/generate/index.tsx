@@ -121,7 +121,7 @@ function ReportReadiness() {
 			</div>
 
 			{readiness === undefined ? (
-				<LoadingSkeleton variant='readiness' count={READINESS_AREAS.length} />
+				<LoadingSkeleton variant='section' count={READINESS_AREAS.length} />
 			) : (
 				<>
 					<div className='mt-5 grid gap-3 sm:grid-cols-2'>

@@ -15,7 +15,7 @@ export function FormPageHeader({
 	return (
 		<div className='mb-3 flex flex-col md:flex-row items-start justify-between gap-2 md:gap-4'>
 			<div>
-				<h1 className='flex items-center gap-2.5 text-xl font-semibold text-prime lg:text-2xl'>{title}</h1>
+				<h1 className='flex items-center gap-2.5 text-xl font-bold text-prime lg:text-2xl'>{title}</h1>
 				<p className='mt-1 text-sm text-mute'>{description}</p>
 			</div>
 			<div className='md:text-md w-full md:w-44 shrink-0 flex-col gap-1.5 text-right text-xs text-mute'>

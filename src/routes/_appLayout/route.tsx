@@ -125,11 +125,13 @@ function RouteComponent() {
 					reportError={Boolean(error)}
 					onViewResult={reopenResultDialog}
 				/>
+
 				{terminalStatus && report && resultKey ? (
 					<XbrlReportResultDialog
 						key={report.reportId}
 						status={terminalStatus}
 						reportId={report.reportId}
+						reportingYear={report.reportingYear}
 						downloadUrl={report.storage?.downloadUrl}
 						open={resultDialogOpen}
 						onOpenChange={handleResultDialogChange}
