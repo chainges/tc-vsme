@@ -92,7 +92,7 @@ function TargetsPage() {
 
 			<Tabs value={activeTab} onValueChange={setActiveTab} className='w-full'>
 				<TabsList variant='line' className='grid h-12 w-full grid-cols-4 rounded-none p-0'>
-					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-[11px] after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='main'>
+					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-md after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='main'>
 						<span>Main</span>
 						<span className={`size-1.5 rounded-full sm:hidden ${hasTargetsSetup ? 'bg-emerald-500' : 'bg-amber-400'}`} aria-hidden='true' />
 						<span className={`hidden items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium sm:inline-flex ${hasTargetsSetup ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-400'}`}>
@@ -100,15 +100,16 @@ function TargetsPage() {
 							{hasTargetsSetup ? 'Complete' : 'To do'}
 						</span>
 					</TabsTrigger>
-					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-[11px] after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope1'>
+					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-md after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope1'>
 						{!hasTargetsSetup && <LockKeyhole className='size-3 shrink-0' aria-hidden='true' />}
 						<span>Scope 1</span>
 					</TabsTrigger>
-					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-[11px] after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope2'>
+					
+					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-md after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope2'>
 						{!hasTargetsSetup && <LockKeyhole className='size-3 shrink-0' aria-hidden='true' />}
 						<span>Scope 2</span>
 					</TabsTrigger>
-					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-[11px] after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope3'>
+					<TabsTrigger className='h-12 min-w-0 gap-1.5 rounded-none cursor-pointer px-1.5 text-md after:bottom-[-1px] after:bg-primary sm:px-3 sm:text-sm' value='scope3'>
 						{!hasTargetsSetup && <LockKeyhole className='size-3 shrink-0' aria-hidden='true' />}
 						<span>Scope 3</span>
 					</TabsTrigger>

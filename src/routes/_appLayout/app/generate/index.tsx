@@ -90,7 +90,6 @@ function ReportReadiness() {
 			return generateXbrl({ data: { reportingYear, reportId: report.reportId } });
 		},
     onSuccess: (result) => {
-			if (result.status !== "ok") reportStore.setState((state) => ({ ...state, reportId: null }));
       if (result.status === "ok") toast.success("XBRL report generation started");
       else if (result.status === "not_ready") toast.error(`Still missing: ${result.missing.join(", ")}`);
       else {toast.error(result.message);console.log("XBRL generation error:", result.message);}

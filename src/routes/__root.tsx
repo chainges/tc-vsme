@@ -5,7 +5,6 @@ import {
 	createRootRouteWithContext,
 	HeadContent,
 	Outlet,
-	redirect,
 	Scripts,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
@@ -13,7 +12,7 @@ import { Toaster } from 'sonner'
 import { DefaultCatchBoundary } from '@/components/DefaultCatchBoundary'
 import { NotFound } from '@/components/NotFound'
 import { useTheme } from '@/hooks/use-theme'
-import { getLocale, shouldRedirect } from '@/paraglide/runtime'
+import { getLocale } from '@/paraglide/runtime'
 import '@/lib/highcharts-theme'
 import ClerkProvider from '../integrations/clerk/provider'
 import ConvexProviderWithClerk from '../integrations/convex/provider'
