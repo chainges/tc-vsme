@@ -1,29 +1,13 @@
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import { Card } from './card'
-import { DashboardChartSkeleton } from './dashboardsekelton'
+import { DashboardChartSkeleton } from './dashboardSekelton'
 import { DisclosureCardSkeleton } from './disclosurecardskelton'
 import { ReportRowSkeleton } from './reportssekelton'
 
 type LoadingSkeletonProps = {
 	count?: number
 	variant?: 'form' | 'cards' | 'readiness' | 'reports' | 'dashboard' | 'section'
-}
-
-const DashboardSkeleton = () => {
-	return(
-		<div className="space-y-4 mt-10">
-
-		<div className="grid grid-cols-4 gap-4">
-			<Skeleton className='h-60 w-85' />
-			<Skeleton className='h-60 w-85' />
-			<Skeleton className='h-60 w-85' />
-			<Skeleton className='h-60 w-85' />
-		</div>
-
-		<Skeleton className='h-100 w-2/5' />
-		</div>
-	)
 }
 
 function SectionCardSkeleton({ modules }: { modules: number }) {
