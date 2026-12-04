@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { api } from 'convex/_generated/api'
 import { useConvexAuth, useQuery } from 'convex/react'
-import { ArrowDownToLine, Bug, CheckCircle2, FileCode2, FileText, Loader2 } from 'lucide-react'
+import { ArrowDownToLine, CheckCircle2, FileCode2, FileText, Loader2 } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'

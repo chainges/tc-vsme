@@ -90,11 +90,16 @@ function ReportReadiness() {
 			return generateXbrl({ data: { reportingYear, reportId: report.reportId } });
 		},
     onSuccess: (result) => {
+			if (result.status !== "ok") reportStore.setState((state) => ({ ...state, reportId: null }));
       if (result.status === "ok") toast.success("XBRL report generation started");
       else if (result.status === "not_ready") toast.error(`Still missing: ${result.missing.join(", ")}`);
       else {toast.error(result.message);console.log("XBRL generation error:", result.message);}
     },
-    onError: () => {toast.error("Could not reach the report service");console.log("Error reaching report service");},
+		onError: () => {
+			reportStore.setState((state) => ({ ...state, reportId: null }));
+			toast.error("Could not reach the report service");
+			console.log("Error reaching report service");
+		},
   });
 
   const moduleByCode = new Map(readiness?.modules.map((m) => [m.code, m]) ?? []);

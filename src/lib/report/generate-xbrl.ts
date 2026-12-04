@@ -14,8 +14,6 @@ export const generateXbrl = createServerFn({ method: 'POST' })
 	.handler(async ({ data }): Promise<GenerateXbrlResult> => {
 		const { userId, orgId, getToken } = await auth()
 
-		console.log('Org ID:', orgId, data.reportingYear)
-
 		if (!userId || !orgId) return { status: 'error', message: 'Not authenticated' }
 
 		const apiUrl = process.env.XBRL_API_URL

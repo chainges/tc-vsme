@@ -4,7 +4,7 @@
 import { countries } from 'country-data-list'
 // assets
 import { CheckIcon, ChevronDown, Globe } from 'lucide-react'
-import { forwardRef, useCallback, useEffect, useState } from 'react'
+import { forwardRef, useState } from 'react'
 import { CircleFlag } from 'react-circle-flags'
 // shadcn
 import {
@@ -46,15 +46,21 @@ interface CountryDropdownProps {
 	slim?: boolean
 }
 
+const defaultCountries: Country[] = countries.all.filter(
+	(country: Country) =>
+		country.emoji &&
+		country.status !== 'deleted' &&
+		country.ioc !== 'PRK' &&
+		country.alpha2,
+)
+
+export function normalizeCountryCode(code: string): string {
+	return countries.all.find((country: Country) => country.alpha3 === code)?.alpha2 ?? code
+}
+
 const CountryDropdownComponent = (
 	{
-		options = countries.all.filter(
-			(country: Country) =>
-				country.emoji &&
-				country.status !== 'deleted' &&
-				country.ioc !== 'PRK' &&
-				country.alpha2,
-		),
+		options = defaultCountries,
 		onChange,
 		defaultValue,
 		disabled = false,
@@ -65,36 +71,14 @@ const CountryDropdownComponent = (
 	ref: React.ForwardedRef<HTMLButtonElement>,
 ) => {
 	const [open, setOpen] = useState(false)
-	const [selectedCountry, setSelectedCountry] = useState<Country | undefined>(
-		undefined,
+	const selectedCountry = options.find(
+		(country) => country.alpha2 === defaultValue || country.alpha3 === defaultValue,
 	)
 
-	useEffect(() => {
-		if (defaultValue) {
-			const initialCountry = options.find(
-				(country) => country.alpha3 === defaultValue,
-			)
-			if (initialCountry) {
-				setSelectedCountry(initialCountry)
-			} else {
-				// Reset selected country if defaultValue is not found
-				setSelectedCountry(undefined)
-			}
-		} else {
-			// Reset selected country if defaultValue is undefined or null
-			setSelectedCountry(undefined)
-		}
-	}, [defaultValue, options])
-
-	const handleSelect = useCallback(
-		(country: Country) => {
-			console.log('🌍 CountryDropdown value: ', country)
-			setSelectedCountry(country)
-			onChange?.(country)
-			setOpen(false)
-		},
-		[onChange],
-	)
+	const handleSelect = (country: Country) => {
+		onChange?.(country)
+		setOpen(false)
+	}
 
 	const triggerClasses = cn(
 		'flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent dark:bg-input/30 px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 transition-[color,box-shadow]',
@@ -126,7 +110,7 @@ const CountryDropdownComponent = (
 				) : (
 					<span>
 						{slim === false ? (
-							placeholder || setSelectedCountry.name
+							placeholder
 						) : (
 							<Globe size={20} />
 						)}

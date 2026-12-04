@@ -36,7 +36,7 @@ export function CountryField({
 				disabled={disabled}
 				aria-invalid={isInvalid}
 				onChange={(country: Country) => {
-					field.handleChange(country.alpha3)
+					field.handleChange(country.alpha2)
 				}}
 			/>
 			{description && <FieldDescription>{description}</FieldDescription>}

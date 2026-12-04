@@ -4,6 +4,7 @@ import { useStore as useYearStore } from "@tanstack/react-store"
 import { useAction, useQuery as useConvexQuery } from "convex/react"
 import { Award, Building2Icon, History, Plus, RefreshCw, Trash2 } from "lucide-react"
 import { useMemo } from "react"
+import { normalizeCountryCode } from "@/components/form-fields/country-dropdown"
 import { Button } from "@/components/ui/button"
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton"
 import { FormButtons } from "@/hooks/tanstack-form"
@@ -133,6 +134,7 @@ export function B1GeneralForm() {
 			defaultValues,
 			transformBeforeSave: (values) => ({
 				...values,
+				country: normalizeCountryCode(values.country),
 				confidentialAreas: values.confidentialAreas ?? [],
 			}),
 		})
