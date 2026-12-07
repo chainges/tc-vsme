@@ -98,7 +98,7 @@ export function C6HumanRightsPoliciesForm() {
 						>
 							{(field) => <field.SwitchField label='' description={m["social.C6.codeOfConductDescription"]()} />}
 						</form.AppField>
-						<span className='text-sm'>{hasCodeOfConduct ? m["social.C6.yes"]() : m["social.C6.no"]()}</span>
+						
 					</div>
 
 					{/* (b) If yes, does this cover: */}

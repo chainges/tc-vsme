@@ -62,9 +62,8 @@ export function B4PollutionForm() {
 					<form.AppField name='reportingYear'>
 						{(field) => <field.TextField label={m["environmental.B4.reportingYear"]()} placeholder='YYYY' hidden />}
 					</form.AppField>
-			
+
 					<ConfidentialInfoBox value={isB4Confidential} handleChange={handleConfidentialChange} />
-				
 
 					<form.AppField name='reportingPollution'>
 						{(field) => <field.SwitchField label={m["environmental.B4.reportingPollutionLabel"]()} />}
@@ -109,10 +108,23 @@ export function B4PollutionForm() {
 
 																{field.state.value?.map((item, i) => (
 																	<Card key={item.id} className='relative'>
-																		<CardHeader className='pb-3 sr-only'>
-																			<CardTitle className='text-base'>
-																				{m["environmental.B4.pollution"]()} {i + 1}
+																		<CardHeader className='pb-3 flex justify-between items-center'>
+																			<CardTitle className='text-prime'>
+																				<span className="mr-2 text-xs text-success bg-success/10 rounded-md px-1.5 py-0.5">{i + 1}</span>
+																				{m["environmental.B4.pollution"]()}
 																			</CardTitle>
+																			
+																				<Button
+																					type='button'
+																					variant='help'
+																					size='sm'
+																					className='hover:bg-danger/10 hover:text-danger'
+																					onClick={() => field.removeValue(i)}
+																					disabled={status === "submitted"}
+																				>
+																					<Trash2 className='h-4 w-4' />
+																				</Button>
+																			
 																		</CardHeader>
 																		<CardContent className='space-y-6'>
 																			<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
@@ -126,39 +138,6 @@ export function B4PollutionForm() {
 																						/>
 																					)}
 																				</form.AppField>
-
-																				<form.AppField name={`pollutants[${i}].amountOfEmissionToAir`}>
-																					{(f) => (
-																						<f.NumberField
-																							label={m["environmental.B4.amountOfEmissionToAir"]()}
-																							placeholder='0'
-																							description={m["environmental.B4.amountOfEmissionToAirDescription"]()}
-																						/>
-																					)}
-																				</form.AppField>
-
-																				<form.AppField name={`pollutants[${i}].amountOfEmissionToWater`}>
-																					{(f) => (
-																						<f.NumberField
-																							label={m["environmental.B4.amountOfEmissionToWater"]()}
-																							placeholder='0'
-																							description={m["environmental.B4.amountOfEmissionToWaterDescription"]()}
-																						/>
-																					)}
-																				</form.AppField>
-
-																				<form.AppField name={`pollutants[${i}].amountOfEmissionToSoil`}>
-																					{(f) => (
-																						<f.NumberField
-																							label={m["environmental.B4.amountOfEmissionToSoil"]()}
-																							placeholder='0'
-																							description={m["environmental.B4.amountOfEmissionToSoilDescription"]()}
-																						/>
-																					)}
-																				</form.AppField>
-																			</div>
-
-																			<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 																				<form.AppField name={`pollutants[${i}].unitCode`}>
 																					{(f) => (
 																						<f.SelectField
@@ -173,18 +152,34 @@ export function B4PollutionForm() {
 																				</form.AppField>
 																			</div>
 
-																			<div className='flex justify-end'>
-																				<Button
-																					type='button'
-																					variant='outline'
-																					size='sm'
-																					className='text-destructive border-destructive/20 hover:bg-destructive/10'
-																					onClick={() => field.removeValue(i)}
-																					disabled={status === "submitted"}
-																				>
-																					<Trash2 className='h-4 w-4' />
-																					{m["environmental.B4.Remove"]()}
-																				</Button>
+																			<div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+																				<form.AppField name={`pollutants[${i}].amountOfEmissionToAir`}>
+																					{(f) => (
+																						<f.NumberField
+																							label={m["environmental.B4.amountOfEmissionToAir"]()}
+																							placeholder='0'
+																							description={m["environmental.B4.amountOfEmissionToAirDescription"]()}
+																						/>
+																					)}
+																				</form.AppField>
+																				<form.AppField name={`pollutants[${i}].amountOfEmissionToWater`}>
+																					{(f) => (
+																						<f.NumberField
+																							label={m["environmental.B4.amountOfEmissionToWater"]()}
+																							placeholder='0'
+																							description={m["environmental.B4.amountOfEmissionToWaterDescription"]()}
+																						/>
+																					)}
+																				</form.AppField>
+																				<form.AppField name={`pollutants[${i}].amountOfEmissionToSoil`}>
+																					{(f) => (
+																						<f.NumberField
+																							label={m["environmental.B4.amountOfEmissionToSoil"]()}
+																							placeholder='0'
+																							description={m["environmental.B4.amountOfEmissionToSoilDescription"]()}
+																						/>
+																					)}
+																				</form.AppField>
 																			</div>
 																		</CardContent>
 																	</Card>

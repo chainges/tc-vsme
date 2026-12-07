@@ -1,5 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"loading_workspace": "Laster arbeidsområdet ditt...",
 	"home": {
 		"page": "Hjemmeside",
 		"hero": {

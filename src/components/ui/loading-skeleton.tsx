@@ -27,7 +27,7 @@ function SectionCardSkeleton({ modules }: { modules: number }) {
 			</div>
 
 			{/* Module badges */}
-			<div className='flex flex-wrap gap-1.5'>
+			<div className='flex flex-wrap gap-1.5 ml-4'>
 				{Array.from({ length: modules }).map((_, index) => (
 					<div
 						key={index}

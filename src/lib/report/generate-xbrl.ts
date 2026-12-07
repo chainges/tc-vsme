@@ -18,6 +18,12 @@ export const generateXbrl = createServerFn({ method: 'POST' })
 
 		const apiUrl = process.env.XBRL_API_URL
 		const apiKey = process.env.XBRL_API_KEY
+
+		console.log("XBRL configuration:", {
+  			hasServiceUrl: Boolean(apiUrl),
+  			hasApiKey: Boolean(apiKey),
+		});
+
 		if (!apiUrl) return { status: 'error', message: 'XBRL service is not configured' }
 
 		const token = await getToken({ template: 'convex' })

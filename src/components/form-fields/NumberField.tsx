@@ -77,7 +77,7 @@ export function NumberField({
 					/>
 					<InputGroupAddon
 						align="inline-end"
-						className={cn('bg-secondary/10 pl-2 pr-2 py-2 rounded-r-md')}
+						className={cn('bg-secondary/10 pl-2 pr-2 py-3 rounded-r-md')}
 					>
 						{unit}
 					</InputGroupAddon>

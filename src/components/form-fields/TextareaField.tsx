@@ -6,6 +6,7 @@ import {
 } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
 import { useFieldContext } from '@/hooks/form-context'
+import { fieldStyles } from '@/lib/styles/input'
 import { cn } from '@/lib/utils'
 import VolunteerBadge from '../VolunteerBadge'
 
@@ -49,6 +50,7 @@ export function TextareaField({
 				rows={rows}
 				className={cn(
 					className,
+					fieldStyles,
 					showVolunteerBadge &&
 						"border-volunteer/20 bg-volunteer-soft/40 focus-visible:ring-volunteer",
 				)}

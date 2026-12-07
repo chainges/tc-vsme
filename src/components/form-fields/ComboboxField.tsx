@@ -21,6 +21,7 @@ import {
 	PopoverTrigger,
 } from '@/components/ui/popover'
 import { useFieldContext } from '@/hooks/form-context'
+import { fieldStyles } from '@/lib/styles/input'
 import { cn } from '@/lib/utils'
 
 interface ComboboxFieldProps {
@@ -79,46 +80,36 @@ export function ComboboxField({
 				<PopoverTrigger asChild>
 					<Button
 						id={field.name}
-						variant="outline"
-						role="combobox"
+						variant='outline'
+						role='combobox'
 						aria-expanded={open}
 						aria-invalid={isInvalid}
 						disabled={disabled}
 						className={cn(
-							'w-full justify-between',
-							!field.state.value && 'text-muted-foreground',
+							"w-full justify-between",
+							!field.state.value && "text-mute",
+
+							fieldStyles, "hover:bg-white dark:hover:bg-slate-800/40"
 						)}
 					>
 						{field.state.value || placeholder}
-						<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+						<ChevronsUpDown className='ml-2 h-4 w-4 shrink-0 opacity-50' />
 					</Button>
 				</PopoverTrigger>
-				<PopoverContent className="w-[--radix-popover-trigger-width] p-0">
-					<Command shouldFilter={false}>
-						<CommandInput
-							placeholder="Search or type custom..."
-							value={searchValue}
-							onValueChange={setSearchValue}
-						/>
+				<PopoverContent className='w-[--radix-popover-trigger-width] border-border shadow-2xl p-0'>
+					<Command shouldFilter={false} className='bg-card'>
+						<CommandInput placeholder='Search or type custom...' value={searchValue} onValueChange={setSearchValue} />
 						<CommandList>
 							<CommandEmpty>
 								{searchValue ? (
-									<div className="text-sm text-muted-foreground p-2">
-										No matching options found
-									</div>
+									<div className='text-sm text-muted-foreground p-2'>No matching options found</div>
 								) : (
-									<div className="text-sm text-muted-foreground p-2">
-										Start typing to search or add custom
-									</div>
+									<div className='text-sm text-muted-foreground p-2'>Start typing to search or add custom</div>
 								)}
 							</CommandEmpty>
-							{helperText && !searchValue && (
-								<div className="px-2 py-1.5 text-xs text-muted-foreground border-b">
-									{helperText}
-								</div>
-							)}
+
 							<CommandGroup>
-								{isCustomValue && searchValue.trim() && (
+								{/* {isCustomValue && searchValue.trim() && (
 									<CommandItem
 										onSelect={handleCustomAdd}
 										className="cursor-pointer"
@@ -126,20 +117,21 @@ export function ComboboxField({
 										<Plus className="mr-2 h-4 w-4" />
 										<span>Add &quot;{searchValue}&quot;</span>
 									</CommandItem>
-								)}
+								)} */}
 								{filteredOptions.map((option) => (
 									<CommandItem
 										key={option}
 										value={option}
 										onSelect={() => handleSelect(option)}
-										className="cursor-pointer"
+										className={cn(
+											"cursor-pointer data-[selected=true]:bg-success/[0.04] data-[selected=true]:border data-[selected=true]:border-success/35  data-[selected=true]:text-prime",
+											field.state.value === option && "bg-success/[0.2]",
+										)}
 									>
 										<CheckIcon
 											className={cn(
-												'mr-2 h-4 w-4',
-												field.state.value === option
-													? 'opacity-100'
-													: 'opacity-0',
+												"mr-2 h-4 w-4",
+												field.state.value === option ? "opacity-100 text-teal" : "opacity-0",
 											)}
 										/>
 										{option}

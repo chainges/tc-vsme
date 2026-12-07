@@ -4,6 +4,7 @@ import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query
 import { DefaultCatchBoundary } from './components/DefaultCatchBoundary'
 import { NotFound } from './components/NotFound'
 import { LoadingSkeleton } from './components/ui/loading-skeleton'
+import SpinnerBars from "./components/ui/Spiner"
 import * as TanstackQuery from './integrations/tanstack-query/root-provider'
 import { deLocalizeUrl, localizeUrl } from './paraglide/runtime'
 // Import the generated route tree
@@ -18,10 +19,10 @@ export const getRouter = () => {
 		const router = createRouter({
 			routeTree,
 			defaultPreload: "intent",
-			defaultPendingMs: 1000,
-			defaultPendingMinMs: 1000,
+			defaultPendingMs: 200,
+			defaultPendingMinMs: 200,
 			defaultPendingComponent: () => (
-				<LoadingSkeleton variant="cards" count={1} />
+				<SpinnerBars/>
 			),
 			defaultErrorComponent: DefaultCatchBoundary,
 			defaultNotFoundComponent: () => <NotFound />,

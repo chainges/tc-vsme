@@ -13,6 +13,8 @@ import {
 	SelectValue,
 } from '@/components/ui/select'
 import { useFieldContext } from '@/hooks/form-context'
+import { fieldStyles } from '@/lib/styles/input'
+import { cn } from '@/lib/utils'
 
 interface SelectFieldProps {
 	label: string
@@ -37,18 +39,33 @@ export function SelectField({
 	return (
 		<Field orientation={orientation} data-invalid={isInvalid}>
 			<FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-			<Select
-				name={field.name}
-				value={field.state.value}
-				onValueChange={field.handleChange}
-				disabled={disabled}
-			>
-				<SelectTrigger id={field.name} aria-invalid={isInvalid}>
+			<Select name={field.name} value={field.state.value} onValueChange={field.handleChange} disabled={disabled}>
+				<SelectTrigger
+					className={cn(fieldStyles)}
+					id={field.name}
+					aria-invalid={isInvalid}
+				>
 					<SelectValue placeholder={placeholder} />
 				</SelectTrigger>
-				<SelectContent>
+				<SelectContent className='border-border bg-card shadow-2xl'>
 					{options.map((option) => (
-						<SelectItem key={option.value} value={option.value}>
+						<SelectItem
+							className={cn(
+								"cursor-pointer rounded-md border border-transparent",
+								"transition-colors duration-150",
+
+								// Hover / keyboard navigation
+								"data-highlighted:bg-success/5",
+								"data-highlighted:text-prime",
+
+								// Selected item
+								"data-[state=checked]:bg-success/[0.2]",
+								"data-[state=checked]:text-prime",
+								"[&_svg]:text-teal",
+							)}
+							key={option.value}
+							value={option.value}
+						>
 							{option.label}
 						</SelectItem>
 					))}
