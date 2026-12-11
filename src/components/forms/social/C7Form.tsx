@@ -1,7 +1,9 @@
 import { useStore } from "@tanstack/react-form"
 import { useStore as useYearStore } from "@tanstack/react-store"
+import { Network, ShieldAlert } from "lucide-react"
 import ConfidentialInfoBox from "@/components/ConfidentialInfoBox"
-import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
+import { LoadingSkeleton } from "@/components/ui/loading-skeleton"
+import { Separator } from "@/components/ui/separator"
 import { FormButtons } from "@/hooks/tanstack-form"
 import { useFormSubmission } from "@/hooks/use-form-submission"
 import {
@@ -118,7 +120,14 @@ export function C7SeriousHumanRightsForm() {
 
 					{/* (a) Confirmed incidents in own workforce */}
 					<div className='flex flex-col items-start gap-3'>
-						<h3 className='text-primary font-bold'>{m["social.C7.confirmedIncidentsOwnWorkforce"]()}</h3>
+						<div className='flex items-center gap-2 mb-2'>
+							<div className='p-2 bg-brand/10 rounded-full'>
+								<ShieldAlert size={16} className='text-brand' />
+							</div>
+
+							<h3 className='text-prime font-bold'>{m["social.C7.confirmedIncidentsOwnWorkforce"]()}</h3>
+						</div>
+
 						<p className='text-sm text-muted-foreground'>
 							{m["social.C7.confirmedIncidentsOwnWorkforceDescription"]()}
 						</p>
@@ -159,9 +168,16 @@ export function C7SeriousHumanRightsForm() {
 						))}
 					</div>
 
+					<Separator className='my-4' />
+
 					{/* (c) Value chain / affected communities / consumers incidents */}
-					<div className='flex flex-col items-start gap-3 pt-4 border-t'>
-						<h3 className='text-primary font-bold'>{m["social.C7.incidentsInValueChain"]()}</h3>
+					<div className='flex flex-col items-start pt-4'>
+						<div className='flex items-center gap-2 mb-2'>
+							<div className='p-2 bg-brand/10 rounded-full'>
+								<Network size={16} className='text-brand' />
+							</div>
+							<h3 className='text-prime font-bold'>{m["social.C7.incidentsInValueChain"]()}</h3>
+						</div>
 
 						<form.AppField
 							name='hasValueChainIncidents'
@@ -177,7 +193,6 @@ export function C7SeriousHumanRightsForm() {
 								<field.SwitchField label='' description={m["social.C7.incidentsInValueChainDescription"]()} />
 							)}
 						</form.AppField>
-						
 
 						<form.Subscribe selector={(state) => state.values.hasValueChainIncidents}>
 							{(hasIncidents) =>

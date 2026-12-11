@@ -3,7 +3,7 @@ import { ChevronDown, ChevronRight, Info } from "lucide-react"
 import { useState } from "react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
 import { sustainabilityIssues } from "@/data/initiatives"
@@ -130,13 +130,13 @@ export function B2SustainabilityInitiativesForm() {
 
 	return (
 		<>
-			<Alert variant='info' className='mb-6'>
+			<Alert className='mb-6'>
 				<Info className="mr-1" />
 				<AlertTitle className="font-bold">{m["general.B2.sustainabilityTitle"]()}</AlertTitle>
-				<AlertDescription className="mt-1">
+				<AlertDescription className="mt-1 text-mute">
 					{m["general.B2.sustainabilityDescription"]()}{" "}
 					<a
-						className='underline'
+						className='underline text-secondary'
 						rel='noopener noreferrer'
 						target='_blank'
 						href='https://www.efrag.org/en/vsme-supporting-guide-on-disclosure-c2-comprehensive-module-practices-policies-and-future'
@@ -161,26 +161,6 @@ export function B2SustainabilityInitiativesForm() {
 
 						<ConfidentialInfoBox value={isB2Confidential} handleChange={handleConfidentialChange} />
 
-						<Card>
-							<CardContent className='space-y-6'>
-								<form.AppField name='hasSustainabilityPractices'>
-									{(field) => <field.SwitchField label={m["general.B2.hasSustainabilityPractices"]()} />}
-								</form.AppField>
-								<form.Subscribe selector={(state) => state.values.hasSustainabilityPractices}>
-									{(hasSustainabilityPractices) =>
-										hasSustainabilityPractices && (
-											<form.AppField name='arePracticesPubliclyAvailable'>
-												{(field) => <field.SwitchField label={m["general.B2.arePracticesPubliclyAvailable"]()} />}
-											</form.AppField>
-										)
-									}
-								</form.Subscribe>
-								<form.AppField name='policiesHaveTargets'>
-									{(field) => <field.SwitchField label={m["general.B2.policiesHaveTargets"]()} />}
-								</form.AppField>
-							</CardContent>
-						</Card>
-
 						<form.Subscribe>
 							{
 								<form.AppField name='selectedSustainabilityIssueValues'>
@@ -202,17 +182,12 @@ export function B2SustainabilityInitiativesForm() {
 																	checked={isSelected}
 																	onCheckedChange={(checked) => {
 																		const selectedValues = field.state.value ?? []
-
-																		if (selectedValues === undefined) {
-																			//selectedValues = []
-																			return
-																		}
-
-																		field.handleChange(
+																		const nextSelectedValues =
 																			checked === true
 																				? [...selectedValues, mainTopic.value]
-																				: selectedValues.filter((value) => value !== mainTopic.value),
-																		)
+																				: selectedValues.filter((value) => value !== mainTopic.value)
+																		field.handleChange(nextSelectedValues)
+																		form.setFieldValue("hasSustainabilityPractices", nextSelectedValues.length > 0)
 																	}}
 																/>
 																<label htmlFor={mainTopic.id} className='flex-1 cursor-pointer font-medium leading-5'>
@@ -247,6 +222,26 @@ export function B2SustainabilityInitiativesForm() {
 										</div>
 									)}
 								</form.AppField>
+							}
+						</form.Subscribe>
+
+						<form.Subscribe selector={(state) => state.values.selectedSustainabilityIssueValues}>
+							{(selectedValues) =>
+								selectedValues.length > 0 && (
+									<Card>
+									{/* <CardHeader>
+										<CardTitle>{m["general.B2.hasSustainabilityPractices"]()}</CardTitle>
+									</CardHeader> */}
+									<CardContent className='space-y-6'>
+										<form.AppField name='arePracticesPubliclyAvailable'>
+											{(field) => <field.SwitchField label={m["general.B2.arePracticesPubliclyAvailable"]()} />}
+										</form.AppField>
+										<form.AppField name='policiesHaveTargets'>
+											{(field) => <field.SwitchField label={m["general.B2.policiesHaveTargets"]()} />}
+										</form.AppField>
+									</CardContent>
+								</Card>
+								)
 							}
 						</form.Subscribe>
 					</fieldset>

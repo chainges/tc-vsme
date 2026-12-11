@@ -134,7 +134,7 @@ function InputGroupInput({
     <Input
       data-slot="input-group-control"
       className={cn(
-        "flex-1",
+        "flex-1 h-9.5",
         fieldStyles,
         className
       )}

@@ -1,5 +1,6 @@
 import { useStore } from '@tanstack/react-form'
 import { useStore as useYearStore } from '@tanstack/react-store'
+import { MessageSquare, Shield, ShieldCheck } from 'lucide-react'
 import ConfidentialInfoBox from '@/components/ConfidentialInfoBox'
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
 import { FormButtons } from '@/hooks/tanstack-form'
@@ -77,7 +78,14 @@ export function C6HumanRightsPoliciesForm() {
 
 					{/* (a) Does the undertaking have a code of conduct or human rights policy? */}
 					<div className='flex flex-col items-start gap-3'>
-						<h3 className='text-primary font-bold'>{m["social.C6.codeOfConduct"]()}</h3>
+						<div className='flex items-center mb-2 gap-1'>
+							<div className='p-2 bg-brand/10 rounded-full'>
+							
+							<ShieldCheck size={16} className='text-brand' />
+							</div>
+
+							<h3 className='text-prime font-bold'>{m["social.C6.codeOfConduct"]()}</h3>
+						</div>
 
 						<form.AppField
 							name='hasCodeOfConduct'
@@ -98,16 +106,15 @@ export function C6HumanRightsPoliciesForm() {
 						>
 							{(field) => <field.SwitchField label='' description={m["social.C6.codeOfConductDescription"]()} />}
 						</form.AppField>
-						
 					</div>
 
 					{/* (b) If yes, does this cover: */}
 					<form.Subscribe selector={(state) => state.values.hasCodeOfConduct}>
 						{(hasPolicy) =>
 							hasPolicy ? (
-								<div className='space-y-4 pl-4 border-l-2 border-muted'>
-									<h4 className='text-sm font-semibold text-muted-foreground'>{m["social.C6.policyCoverage"]()}</h4>
-									<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+								<div className=' rounded-xl p-5 bg-slate-50 border border-slate-200 dark:bg-[#151E31]/50 dark:border-transparent'>
+									<h4 className='text-sm lg:text-md font-semibold text-prime'>{m["social.C6.policyCoverage"]()}</h4>
+									<div className='grid grid-cols-1 md:grid-cols-2 m-2 mb-4 gap-4'>
 										{/* (b.i) Child labour */}
 										<form.AppField name='childLaborPolicy'>
 											{(field) => <field.CheckboxField label={m["social.C6.childLaborPolicy"]()} />}
@@ -171,14 +178,19 @@ export function C6HumanRightsPoliciesForm() {
 
 					{/* (c) Complaints-handling mechanism */}
 					<div className='flex flex-col items-start gap-3'>
-						<h3 className='text-base font-semibold'>{m["social.C6.complaintsHandlingMechanismLabel"]()}</h3>
+						<div className="flex items-center gap-2 mb-2">
+							<div className='p-2 bg-brand/10 rounded-full'>
+							
+							<MessageSquare size={16} className='text-brand' />
+							</div>
+							<h3 className='text-base font-semibold'>{m["social.C6.complaintsHandlingMechanismLabel"]()}</h3>
+						</div>
 
 						<form.AppField name='hasComplaintsHandlingMechanism'>
 							{(field) => (
 								<field.SwitchField label='' description={m["social.C6.complaintsHandlingMechanismDescription"]()} />
 							)}
 						</form.AppField>
-						
 					</div>
 				</fieldset>
 

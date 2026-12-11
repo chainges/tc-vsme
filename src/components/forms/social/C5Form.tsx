@@ -86,10 +86,10 @@ export function C5AdditionalWorkforceForm({
 				}}
 			>
 				{!isLargeUndertaking && (
-					<Alert variant='info' className='mb-6 border-l-4'>
+					<Alert variant='default' className='mb-6'>
 						<Info />
-						<AlertTitle className="text-primary">{m["social.C5.about"]()}</AlertTitle>
-						<AlertDescription>{m["social.C5.description"]()}</AlertDescription>
+						<AlertTitle className="text-prime/80 text-base font-bold">{m["social.C5.about"]()}</AlertTitle>
+						<AlertDescription className="text-sm text-mute">{m["social.C5.description"]()}</AlertDescription>
 					</Alert>
 				)}
 				<fieldset disabled={status === "submitted"} className='space-y-6'>

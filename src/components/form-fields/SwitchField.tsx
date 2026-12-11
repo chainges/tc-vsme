@@ -22,11 +22,14 @@ export function SwitchField({
 	const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid
 
 	return (
-		<Field
-			orientation="horizontal"
-			data-invalid={isInvalid}
-			className="items-center"
-		>
+		<Field orientation='horizontal' data-invalid={isInvalid} className='items-center justify-between'>
+			<div className='flex flex-col gap-1'>
+				<FieldLabel htmlFor={field.name} className='font-normal cursor-pointer'>
+					{label}
+				</FieldLabel>
+				{description && <FieldDescription>{description}</FieldDescription>}
+			</div>
+			{isInvalid && <FieldError errors={field.state.meta.errors} />}
 			<Switch
 				id={field.name}
 				checked={field.state.value}
@@ -34,13 +37,6 @@ export function SwitchField({
 				onBlur={field.handleBlur}
 				disabled={disabled}
 			/>
-			<div className="flex flex-col gap-1">
-				<FieldLabel htmlFor={field.name} className="font-normal cursor-pointer">
-					{label}
-				</FieldLabel>
-				{description && <FieldDescription>{description}</FieldDescription>}
-			</div>
-			{isInvalid && <FieldError errors={field.state.meta.errors} />}
 		</Field>
 	)
 }

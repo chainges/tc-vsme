@@ -376,13 +376,13 @@ export function B3EnergyEmissionsForm() {
 							)}
 						</form.AppField>
 
-						<Alert variant='info' className='mb-6 border-l-4'>
+						<Alert className='mb-6'>
 							<Info />
 							<AlertTitle>{m["environmental.B3.energyCalculationsTitle"]()}</AlertTitle>
-							<AlertDescription className='text-sm'>
+							<AlertDescription className='text-sm text-mute'>
 								{m["environmental.B3.energyCalculationsDescription"]()}{" "}
 								<a
-									className='underline'
+									className='underline text-secondary'
 									rel='noopener noreferrer'
 									target='_blank'
 									href='https://www.efrag.org/en/vsme-supporting-guide-on-disclosure-c2-comprehensive-module-practices-policies-and-future'

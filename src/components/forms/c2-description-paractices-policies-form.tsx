@@ -34,6 +34,9 @@ export function C2DescriptionPracticesPoliciesForm() {
 	)
 
 	const b2Values = (b2Data?.draftData ?? b2Data?.data) as B2FormData | undefined
+
+	console.log(b2Values)
+
 	const hasSustainabilityPractices = b2Values?.hasSustainabilityPractices === true
 	const policiesHaveTargets = b2Values?.policiesHaveTargets === true
 	const c2Schema = c2DescriptionPracticesPoliciesSchema.superRefine((values, context) => {

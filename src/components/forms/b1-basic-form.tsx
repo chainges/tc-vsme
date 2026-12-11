@@ -1,5 +1,5 @@
 import { useStore } from '@tanstack/react-store'
-import { Info } from 'lucide-react'
+import { Info, Layers } from 'lucide-react'
 import { z } from 'zod'
 import { PreviousPeriodDisclosureFields } from '@/components/forms/previous-period-disclosure-fields'
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
@@ -55,19 +55,23 @@ function ScopeOption({
 function ModuleInfoBox() {
 	return (
 		<div className='mt-3'>
-		
-		
-			<div className='flex items-center gap-1.5 mb-1'>
-				<Info className='size-5 shrink-0 text-md md:text-lg font-bold text-primary' />
-				<h2 className='text-md font-bold tracking-tight text-primary md:text-lg'>General Guidelines &amp; Compliance Rules</h2>
+			
+
+			<div className='flex items-center gap-1'>
+				<div className='p-2 bg-brand/10 rounded-full'>
+					<Info size={16} className='text-brand' />
+				</div>
+
+				<h3 className='text-prime/90 font-bold'>General Guidelines &amp; Compliance Rules</h3>
 			</div>
-			<p className='text-sm leading-relaxed text-slate-600 dark:text-white'>
+
+			<p className='text-sm  leading-relaxed text-slate-600 dark:text-white'>
 				Four core rules govern how EFRAG expects this report to be completed. Get these right and every downstream
 				disclosure stays compliant.
 			</p>
-		
-		
-			{[
+
+			<div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+				{[
 				[
 					"Rule 1",
 					"Module Completeness",
@@ -91,18 +95,15 @@ function ModuleInfoBox() {
 			].map(([rule, title, description]) => (
 				<div
 					key={rule}
-					className='rounded-xl mt-4 bg-white dark:bg-success/[0.04] p-4 shadow-xs transition-all duration-150 hover:shadow-sm border border-success/35'
+					className='rounded-xl mt-4 bg-card p-4 shadow-xs transition-all duration-150 hover:shadow-sm border border-border'
 				>
 					<p className='text-xs font-extrabold tracking-wide text-primary'>{rule}</p>
 					<h3 className='mt-1 text-sm font-semibold tracking-tight text-slate-900 dark:text-white'>{title}</h3>
-					<p className='mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm'>
-						{description}
-					</p>
+					<p className='mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm'>{description}</p>
 				</div>
 			))}
+			</div>
 		</div>
-			
-		
 	)
 }
 
@@ -157,51 +158,56 @@ export function B1BasicForm() {
 			>
 				<fieldset disabled={status === "submitted"} className='space-y-6'>
 					<ModuleInfoBox />
-					
-						
-							<h2 className='text-md md:text-lg mb-0 font-bold tracking-tight text-primary'>Module Scope Selection</h2>
-							<p className='text-sm leading-relaxed text-slate-600 dark:text-white'>
-								Define your reporting ambition. Choose one path — the Basic Module is a mandatory prerequisite for the
-								Comprehensive Module.
-							</p>
-						
-						
-							<form.AppField name='moduleScope'>
-								{(field) => (
-									<RadioGroup
-										value={field.state.value}
-										onValueChange={(value) => {
-											field.handleChange(
-												value as
-													| "vsme:OptionABasicModuleOnlyMember"
-													| "vsme:OptionBBasicModuleAndComprehensiveModuleMember",
-											)
-										}}
-										className='grid gap-4 md:grid-cols-2'
-									>
-										<ScopeOption
-											value='vsme:OptionABasicModuleOnlyMember'
-											label='OPTION A'
-											title='Basic Module (Only)'
-											whoFor='Micro-undertakings & small businesses seeking a minimal, streamlined disclosure.'
-											covers='General info (B1), transition policies (B2), basic ESG metrics (B3–B11).'
-										/>
-										<ScopeOption
-											value='vsme:OptionBBasicModuleAndComprehensiveModuleMember'
-											label='OPTION B'
-											title='Basic + Comprehensive Module'
-											whoFor='SMEs facing detailed requests from banks, investors, or large supply-chain clients.'
-											covers='All of B1–B11 plus climate targets (C3), climate risks (C4), workforce (C5), human rights (C6–C7), sector exclusions (C8).'
-										/>
-									</RadioGroup>
-								)}
-							</form.AppField>
-							<p className='mt-4 text-xs text-muted-foreground'>
-								<span className='font-semibold text-foreground'>Note:</span> Applying the Basic Module is a mandatory
-								prerequisite before adding Comprehensive Module disclosures.
-							</p>
-						
-					
+
+					<div>
+						<div className='flex items-center gap-1'>
+							<div className='p-2 bg-brand/10 rounded-full'>
+								<Layers size={16} className='text-brand' />
+							</div>
+
+							<h3 className='text-prime/90 font-bold'>Module Scope Selection</h3>
+						</div>
+
+						<p className='text-sm leading-relaxed text-slate-600 dark:text-white'>
+							Define your reporting ambition. Choose one path — the Basic Module is a mandatory prerequisite for the
+							Comprehensive Module.
+						</p>
+					</div>
+
+					<form.AppField name='moduleScope'>
+						{(field) => (
+							<RadioGroup
+								value={field.state.value}
+								onValueChange={(value) => {
+									field.handleChange(
+										value as
+											| "vsme:OptionABasicModuleOnlyMember"
+											| "vsme:OptionBBasicModuleAndComprehensiveModuleMember",
+									)
+								}}
+								className='grid gap-4 md:grid-cols-2'
+							>
+								<ScopeOption
+									value='vsme:OptionABasicModuleOnlyMember'
+									label='OPTION A'
+									title='Basic Module (Only)'
+									whoFor='Micro-undertakings & small businesses seeking a minimal, streamlined disclosure.'
+									covers='General info (B1), transition policies (B2), basic ESG metrics (B3–B11).'
+								/>
+								<ScopeOption
+									value='vsme:OptionBBasicModuleAndComprehensiveModuleMember'
+									label='OPTION B'
+									title='Basic + Comprehensive Module'
+									whoFor='SMEs facing detailed requests from banks, investors, or large supply-chain clients.'
+									covers='All of B1–B11 plus climate targets (C3), climate risks (C4), workforce (C5), human rights (C6–C7), sector exclusions (C8).'
+								/>
+							</RadioGroup>
+						)}
+					</form.AppField>
+					<p className='mt-4 text-xs text-muted-foreground'>
+						<span className='font-semibold text-foreground'>Note:</span> Applying the Basic Module is a mandatory
+						prerequisite before adding Comprehensive Module disclosures.
+					</p>
 
 					<PreviousPeriodDisclosureFields
 						containsPreviousPeriodDisclosures={containsPreviousPeriodDisclosures}

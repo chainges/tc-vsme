@@ -8,7 +8,8 @@ const alertVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: "bg-background text-foreground ",
+				default:
+					"rounded-xl border px-5 py-4 [&>svg]:text-secondary bg-slate-100 border-border dark:bg-slate-900",
 				info: "border-info-border bg-success/[0.04] border-success/35 text-dark [&>svg]:text-primary",
 				destructive: "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
 			},
@@ -36,7 +37,7 @@ AlertTitle.displayName = "AlertTitle"
 
 const AlertDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
 	({ className, ...props }, ref) => (
-		<div ref={ref} className={cn("text-sm [&_p]:leading-relaxed", className)} {...props} />
+		<div ref={ref} className={cn("text-xs [&_p]:leading-relaxed", className)} {...props} />
 	),
 )
 AlertDescription.displayName = "AlertDescription"

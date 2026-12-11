@@ -51,8 +51,6 @@ export function TextareaField({
 				className={cn(
 					className,
 					fieldStyles,
-					showVolunteerBadge &&
-						"border-volunteer/20 bg-volunteer-soft/40 focus-visible:ring-volunteer",
 				)}
 			/>
 			{description && <FieldDescription>{description}</FieldDescription>}

@@ -2,7 +2,7 @@ import { useStore } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
 import { useStore as useYearStore } from "@tanstack/react-store"
 import { useAction, useQuery as useConvexQuery } from "convex/react"
-import { Award, Building2Icon, History, Plus, RefreshCw, Trash2 } from "lucide-react"
+import { Award, Building2Icon, Contact, History, Plus, RefreshCw, Trash2 } from "lucide-react"
 import { useMemo } from "react"
 import { normalizeCountryCode } from "@/components/form-fields/country-dropdown"
 import { Button } from "@/components/ui/button"
@@ -177,7 +177,7 @@ export function B1GeneralForm() {
 				>
 					<fieldset disabled={status === "submitted"} className='space-y-6'>
 						{/* Row 1: Reporting Year & Org Number is hidden */}
-						
+
 						<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 							<form.AppField name='reportingYear'>
 								{(field) => <field.TextField label={m["general.reportingYear"]()} placeholder='YYYY' disabled hidden />}
@@ -298,7 +298,14 @@ export function B1GeneralForm() {
 						{/* Row 5: Contact Person */}
 						<FieldGroup>
 							<div className='pt-4 pb-4 border-t border-b border-border'>
-								<h2 className='text-lg font-medium mb-4 text-primary'>{m["general.B1.contactPerson"]()}</h2>
+								<div className='flex items-center mb-4 gap-1'>
+									<div className='p-2 bg-brand/10 rounded-full'>
+										<Contact size={16} className='text-brand' />
+									</div>
+
+									<h3 className='text-prime/90 font-bold'>{m["general.B1.contactPerson"]()}</h3>
+								</div>
+								{/* <h2 className='text-lg font-medium mb-4 text-primary'>{m["general.B1.contactPerson"]()}</h2> */}
 								<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 									<form.AppField name='contactPersonName'>
 										{(field) => <field.TextField label={m["general.B1.contactPersonName"]()} />}

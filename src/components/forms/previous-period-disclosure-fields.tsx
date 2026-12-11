@@ -54,7 +54,7 @@ export function PreviousPeriodDisclosureFields({
 				<CardHeader>
 					<div className='flex items-center justify-between gap-4'>
 						<div className='space-y-1'>
-							<CardTitle className='text-primary text-md md:text-lg'>Previous reporting period disclosures</CardTitle>
+							<CardTitle className='text-prime text-md md:text-lg'>Previous reporting period disclosures</CardTitle>
 						</div>
 						<Switch
 							id='contains-previous-period-disclosures'

@@ -1,6 +1,8 @@
 import { useStore } from '@tanstack/react-form'
 import { useStore as useYearStore } from '@tanstack/react-store'
+import { CircleDollarSign, Gavel, Scale } from 'lucide-react'
 import ConfidentialInfoBox from '@/components/ConfidentialInfoBox'
+import { Card } from '@/components/ui/card'
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
 import { FormButtons } from '@/hooks/tanstack-form'
 import { useFormSubmission } from '@/hooks/use-form-submission'
@@ -66,9 +68,15 @@ export function B11FinesPenaltiesForm() {
 					<ConfidentialInfoBox value={isB11Confidential} handleChange={handleConfidentialChange} />
 
 					<div className='flex flex-col items-start gap-3'>
-						<h3 className='text-primary font-bold'>{m["governance.B11.corruptionFinesTitle"]()}</h3>
+						<div className='flex items-center my-3 gap-2'>
+							<div className="p-2 bg-brand/10 rounded-full">
+								<Gavel size={16} className='text-brand'/>
+							</div>
+							<h3 className='text-prime text-base lg:text-lg font-bold'>{m["governance.B11.corruptionFinesTitle"]()}</h3>
+						</div>
 
-						<form.AppField
+						<Card className="w-full px-3 py-3 mb-3">
+							<form.AppField
 							name='hasCorruptionFines'
 							listeners={{
 								onChange: ({ value, fieldApi }) => {
@@ -85,6 +93,9 @@ export function B11FinesPenaltiesForm() {
 						>
 							{(field) => <field.SwitchField label='' description={m["governance.B11.hasFinesDescription"]()} />}
 						</form.AppField>
+						</Card>
+
+						
 
 						<form.Subscribe selector={(state) => state.values.hasCorruptionFines}>
 							{(hasFines) =>

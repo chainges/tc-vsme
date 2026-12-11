@@ -73,11 +73,11 @@ export function NumberField({
 						aria-invalid={isInvalid}
 						placeholder={placeholder}
 						disabled={disabled}
-						className={cn(className)}
+						className={cn(className,"rounded-e-none border-e-0")}
 					/>
 					<InputGroupAddon
 						align="inline-end"
-						className={cn('bg-secondary/10 pl-2 pr-2 py-3 rounded-r-md')}
+						className={cn('bg-secondary/10 pl-2 pr-2 py-2.5 rounded-r-md')}
 					>
 						{unit}
 					</InputGroupAddon>

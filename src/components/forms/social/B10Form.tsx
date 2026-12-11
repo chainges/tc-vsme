@@ -1,9 +1,10 @@
 import { useStore } from '@tanstack/react-form'
 import { useStore as useYearStore } from '@tanstack/react-store'
-import { Info } from 'lucide-react'
+import { HandCoins, Info } from 'lucide-react'
 import { useEffect } from 'react'
 import ConfidentialInfoBox from '@/components/ConfidentialInfoBox'
 import { Alert, AlertDescription, AlertTitle,  } from '@/components/ui/alert'
+import { Card } from '@/components/ui/card'
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
 import { FormButtons } from '@/hooks/tanstack-form'
 import { useFormSubmission } from '@/hooks/use-form-submission'
@@ -22,10 +23,10 @@ const B10_Confidential = "vsme:B10-WorkforceRemunerationCollectiveBargainingAndT
 
 const PayGapInfoBox = ()=>{
 	return (
-		<Alert variant='info' className='mb-8 border-l-4'>
-			<Info />
-			<AlertTitle className='text-base font-semibold'>{m["social.B10.hourlyPayLabel"]()}</AlertTitle>
-			<AlertDescription>{m["social.B10.genderGapDescription"]()}</AlertDescription>
+		<Alert variant='default' className='mb-8'>
+			<Info className='text-secondary' />
+			<AlertTitle className='text-prime font-bold'>{m["social.B10.hourlyPayLabel"]()}</AlertTitle>
+			<AlertDescription className="text-sm text-mute">{m["social.B10.genderGapDescription"]()}</AlertDescription>
 		</Alert>
 	)
 }
@@ -138,8 +139,16 @@ export function B10CompensationForm({
 						{(field) => <field.TextField label={m["social.B10.reportingYearLabel"]()} placeholder='YYYY' hidden />}
 					</form.AppField>
 					<ConfidentialInfoBox value={isB10Confidential} handleChange={handleConfidentialChange} />
-					<div className='flex flex-col items-start gap-3'>
-						<h3 className='text-primary font-bold'>{m["social.B10.minimumWageLiabilityLabel"]()}</h3>
+					<div className='flex flex-col items-start'>
+						<div className='flex items-center mt-3 mb-0 gap-2'>
+							<div className='p-2 bg-brand/10 rounded-full'>
+								<HandCoins size={16} className='text-brand' />
+							</div>
+							<h3 className='text-prime text-base font-bold'>
+								{m["social.B10.minimumWageLiabilityLabel"]()}
+							</h3>
+						</div>
+						{/* <p>{m["social.B10.minimumWageLiabilityDescription"]()} </p> */}
 						<form.AppField name='minimumWageLiability'>
 							{(field) => (
 								<field.SwitchField label='' description={m["social.B10.minimumWageLiabilityDescription"]()} />

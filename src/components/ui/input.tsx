@@ -8,7 +8,7 @@ function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
 			type={type}
 			data-slot='input'
 			className={cn(
-				"h-11 w-full rounded-lg border px-3 text-sm outline-none transition",
+				"h-9.5 w-full rounded-lg border px-3 text-sm outline-none transition",
 
 				fieldStyles,
 

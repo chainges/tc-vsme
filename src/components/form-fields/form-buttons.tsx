@@ -109,7 +109,7 @@ export function FormButtons({
 			<div className="flex justify-end gap-4">
 				<Button
 					type="button"
-					variant="outline"
+					variant="help"
 					onClick={onSaveDraft}
 					disabled={isSaving}
 				>

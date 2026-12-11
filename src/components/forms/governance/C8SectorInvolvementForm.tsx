@@ -1,26 +1,26 @@
-import { useStore, useStore as useYearStore } from '@tanstack/react-store'
-import { Info } from 'lucide-react'
-import ConfidentialInfoBox from '@/components/ConfidentialInfoBox'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { LoadingSkeleton } from '@/components/ui/loading-skeleton'
-import { FormButtons } from '@/hooks/tanstack-form'
-import { useFormSubmission } from '@/hooks/use-form-submission'
+import { useStore, useStore as useYearStore } from "@tanstack/react-store"
+import { Factory, Info } from "lucide-react"
+import ConfidentialInfoBox from "@/components/ConfidentialInfoBox"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { LoadingSkeleton } from "@/components/ui/loading-skeleton"
+import { FormButtons } from "@/hooks/tanstack-form"
+import { useFormSubmission } from "@/hooks/use-form-submission"
 import {
 	type C8SectorInvolvementValues,
 	c8SectorInvolvementSchema,
-} from '@/lib/forms/schemas/c8-sector-involvement-schema'
-import { yearStore } from '@/lib/year-store'
-import { m } from '@/paraglide/messages'
+} from "@/lib/forms/schemas/c8-sector-involvement-schema"
+import { yearStore } from "@/lib/year-store"
+import { m } from "@/paraglide/messages"
 
 const C8_Confidential = "vsme:C8-RevenuesFromCertainSectorsAndExclusionFromEuReferenceBenchmarksMember"
 
 export function C8SectorInvolvementForm() {
 	const reportingYear = useYearStore(yearStore, (state) => state.selectedYear)
-	const { form, status, isSaving, isLoading, saveDraft, submit, reopen } =
-		useFormSubmission<C8SectorInvolvementValues>({
-			table: 'formGovernance',
+	const { form, status, isSaving, isLoading, saveDraft, submit, reopen } = useFormSubmission<C8SectorInvolvementValues>(
+		{
+			table: "formGovernance",
 			reportingYear,
-			section: 'sectorInvolvement',
+			section: "sectorInvolvement",
 			schema: c8SectorInvolvementSchema,
 			defaultValues: {
 				reportingYear: reportingYear.toString(),
@@ -37,9 +37,9 @@ export function C8SectorInvolvementForm() {
 				euBenchmarksExclusion: false,
 				confidentialAreas: [],
 			} as C8SectorInvolvementValues,
-		})
-	
-	
+		},
+	)
+
 	const confidentialAreas = useStore(form.store, (state) => state.values.confidentialAreas ?? [])
 	const isC8Confidential = confidentialAreas.includes(C8_Confidential)
 	const handleConfidentialChange = (checked: boolean) => {
@@ -53,21 +53,21 @@ export function C8SectorInvolvementForm() {
 		return <LoadingSkeleton />
 	}
 
-const syncExclusion = (value: boolean, currentField: keyof C8SectorInvolvementValues) => {
-	const values = form.state.values
+	const syncExclusion = (value: boolean, currentField: keyof C8SectorInvolvementValues) => {
+		const values = form.state.values
 
-	const thresholdFields: Array<keyof C8SectorInvolvementValues> = [
-		"pabCoalThreshold",
-		"pabOilThreshold",
-		"pabGasThreshold",
-		"pabElectricityThreshold",
-	]
+		const thresholdFields: Array<keyof C8SectorInvolvementValues> = [
+			"pabCoalThreshold",
+			"pabOilThreshold",
+			"pabGasThreshold",
+			"pabElectricityThreshold",
+		]
 
-	form.setFieldValue(
-		"euBenchmarksExclusion",
-		value || thresholdFields.some((field) => field !== currentField && values[field] === true),
-	)
-}
+		form.setFieldValue(
+			"euBenchmarksExclusion",
+			value || thresholdFields.some((field) => field !== currentField && values[field] === true),
+		)
+	}
 
 	return (
 		<form.AppForm>
@@ -78,16 +78,23 @@ const syncExclusion = (value: boolean, currentField: keyof C8SectorInvolvementVa
 					form.handleSubmit()
 				}}
 			>
-				<fieldset disabled={status === "submitted"} className='space-y-6'>
+				<fieldset disabled={status === "submitted"}>
 					<form.AppField name='reportingYear'>
 						{(field) => <field.TextField label={m["governance.C8.reportingYearLabel"]()} placeholder='YYYY' hidden />}
 					</form.AppField>
 					<ConfidentialInfoBox value={isC8Confidential} handleChange={handleConfidentialChange} />
-					<Alert variant='info'>
+					<Alert variant='info' className="mt-6">
 						<Info />
 						<AlertDescription>{m["governance.C8.revenueInfo"]()}</AlertDescription>
 					</Alert>
-					<div className='text-primary font-bold'>{m["governance.C8.sectorRevenueTitle"]()}</div>
+
+					<div className='flex items-center my-6 gap-2'>
+						<div className='p-2 bg-brand/10 rounded-full'>
+							<Factory size={16} className='text-brand' />
+						</div>
+						<h3 className='text-prime text-base lg:text-lg font-bold'>{m["governance.C8.sectorRevenueTitle"]()}</h3>
+					</div>
+					
 					<div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
 						<form.AppField name='controversialWeaponsRevenue'>
 							{(field) => (
@@ -112,9 +119,9 @@ const syncExclusion = (value: boolean, currentField: keyof C8SectorInvolvementVa
 					</div>
 				</fieldset>
 
-				<Alert variant='info' className="my-6">
+				<Alert variant='info' className='mt-10 mb-8'>
 					<Info />
-					<AlertTitle className="text-primary font-bold">{m["governance.C8.pabTitle"]()}</AlertTitle>
+					<AlertTitle className='text-primary font-bold'>{m["governance.C8.pabTitle"]()}</AlertTitle>
 					<AlertDescription>{m["governance.C8.pabDescription"]()}</AlertDescription>
 				</Alert>
 				<div className='space-y-4 mb-6'>
