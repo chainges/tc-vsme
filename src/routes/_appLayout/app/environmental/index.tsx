@@ -158,6 +158,7 @@ function EnvironmentalPage() {
 						status={(energyEmissions?.status ?? "not_started") as FormStatus}
 						contributor={energyEmissions?.contributor || { name: "Unknown" }}
 						code='B3'
+						module='Basic Module'
 						isVolunteer={isMicroUnderTaking}
 						buttonText={m["environmental.B3.buttonText"]()}
 						onClick={() => setEnergyHelpOpen(true)}
@@ -177,6 +178,7 @@ function EnvironmentalPage() {
 						status={(pollution?.status ?? "not_started") as FormStatus}
 						contributor={pollution?.contributor || { name: "Unknown" }}
 						code='B4'
+						module='Basic Module'
 						buttonText={m["environmental.B4.buttonText"]()}
 						onClick={() => setPollutionHelpOpen(true)}
 						version={
@@ -247,63 +249,63 @@ function EnvironmentalPage() {
 				</>
 			)}
 
-					<HelpSheet
-						open={isCircularHelpOpen}
-						onOpenChange={setCircularHelpOpen}
-						title='Veiledning for sirkulærøkonomi'
-						description='Informasjon om sirkulærøkonomiske prinsipper og praktisk veiledning for avfallshåndtering.'
-					>
-						<CircularHelp />
-					</HelpSheet>
+			<HelpSheet
+				open={isCircularHelpOpen}
+				onOpenChange={setCircularHelpOpen}
+				title='Veiledning for sirkulærøkonomi'
+				description='Informasjon om sirkulærøkonomiske prinsipper og praktisk veiledning for avfallshåndtering.'
+			>
+				<CircularHelp />
+			</HelpSheet>
 
-					<HelpSheet
-						open={isEnergyHelpOpen}
-						onOpenChange={setEnergyHelpOpen}
-						title='Veiledning for energiforbruk og utslipp'
-						description='Informasjon om energiforbruk, utslippsberegninger og energikilder.'
-					>
-						<EnergyHelp />
-					</HelpSheet>
+			<HelpSheet
+				open={isEnergyHelpOpen}
+				onOpenChange={setEnergyHelpOpen}
+				title='Veiledning for energiforbruk og utslipp'
+				description='Informasjon om energiforbruk, utslippsberegninger og energikilder.'
+			>
+				<EnergyHelp />
+			</HelpSheet>
 
-					<HelpSheet
-						open={isPollutionHelpOpen}
-						onOpenChange={setPollutionHelpOpen}
-						title='Veiledning for forurensningsrapportering'
-						description='Informasjon om rapporteringsplikt for forurensende stoffer.'
-					>
-						<PollutionHelp />
-					</HelpSheet>
+			<HelpSheet
+				open={isPollutionHelpOpen}
+				onOpenChange={setPollutionHelpOpen}
+				title='Veiledning for forurensningsrapportering'
+				description='Informasjon om rapporteringsplikt for forurensende stoffer.'
+			>
+				<PollutionHelp />
+			</HelpSheet>
 
-					<HelpSheet
-						open={isWaterHelpOpen}
-						onOpenChange={setWaterHelpOpen}
-						title='Veiledning for vannforvaltning'
-						description='Informasjon om vannforvaltning og praktisk veiledning for vannuttak og utslipp.'
-					>
-						<WaterHelp />
-					</HelpSheet>
+			<HelpSheet
+				open={isWaterHelpOpen}
+				onOpenChange={setWaterHelpOpen}
+				title='Veiledning for vannforvaltning'
+				description='Informasjon om vannforvaltning og praktisk veiledning for vannuttak og utslipp.'
+			>
+				<WaterHelp />
+			</HelpSheet>
 
-					<HelpSheet
-						open={isBiodiversityHelpOpen}
-						onOpenChange={setBiodiversityHelpOpen}
-						title='Veiledning for arealbeslag og biologisk mangfold'
-						description='Informasjon om arealbeslag, forseglet areal og naturmangfold.'
-					>
-						<BiodiversityHelp />
-					</HelpSheet>
+			<HelpSheet
+				open={isBiodiversityHelpOpen}
+				onOpenChange={setBiodiversityHelpOpen}
+				title='Veiledning for arealbeslag og biologisk mangfold'
+				description='Informasjon om arealbeslag, forseglet areal og naturmangfold.'
+			>
+				<BiodiversityHelp />
+			</HelpSheet>
 
-					{showComprehensiveModule && (
+			{showComprehensiveModule && (
+				<>
+					<SectionLabel
+						dotClassName='bg-purple-400'
+						label={m["general.comprehensiveModule"]()}
+						count={2}
+						className='mt-4'
+					/>
+					{isOrgLoading || formSections === undefined || generalCompanyInfo === undefined ? (
+						<LoadingSkeleton variant='cards' count={2} />
+					) : (
 						<>
-							<SectionLabel
-								dotClassName='bg-purple-400'
-								label={m["general.comprehensiveModule"]()}
-								count={2}
-								className='mt-4'
-							/>
-							{isOrgLoading || formSections === undefined || generalCompanyInfo === undefined ? (
-								<LoadingSkeleton variant='cards' count={2} />
-							) : (
-								<>
 							<FormCard
 								title={m["environmental.C3.title"]()}
 								updatedDate={formatDate(targetsData?.lastModifiedAt)}
@@ -334,10 +336,10 @@ function EnvironmentalPage() {
 							>
 								<C4ClimateRiskForm />
 							</FormCard>
-								</>
-							)}
 						</>
 					)}
+				</>
+			)}
 		</div>
 	)
 }

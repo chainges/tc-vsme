@@ -135,6 +135,25 @@
 		"explore_desc": "Naviger gjennom de ulike deleseksjonene ved hjelp av menyen for å se disse teknologiene i aksjon. Hver demo er designet for å vise spesifikke muligheter og beste praksis.",
 		"note": "Merk: Denne deleseksjonen vil bli fjernet i fremtidige versjoner av applikasjonen."
 	},
+	"organization": {
+		"Aksjeselskap": "Aksjeselskap",
+		"Allmennaksjeselskap": "Allmennaksjeselskap",
+		"Enkeltpersonforetak": "Enkeltpersonforetak",
+		"Ansvarlig selskap med solidarisk ansvar": "Ansvarlig selskap med solidarisk ansvar",
+		"Ansvarlig selskap med delt ansvar": "Ansvarlig selskap med delt ansvar",
+		"Samvirkeforetak": "Samvirkeforetak",
+		"Norskregistrert utenlandsk foretak": "Norskregistrert utenlandsk foretak",
+		"Kommandittselskap": "Kommandittselskap",
+		"Stiftelse": "Stiftelse",
+		"Selskap med begrenset ansvar": "Selskap med begrenset ansvar",
+		"Forening/lag/innretning": "Forening/lag/innretning",
+		"Statsforetak": "Statsforetak",
+		"Interkommunalt selskap": "Interkommunalt selskap",
+		"Europeisk selskap": "Europeisk selskap",
+		"Europeisk samvirkeforetak": "Europeisk samvirkeforetak",
+		"Eierseksjonssameie": "Eierseksjonssameie",
+		"Borettslag": "Borettslag"
+	},
 	"example": {
 		"message": "Velkommen til din i18n-app."
 	},

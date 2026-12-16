@@ -139,6 +139,25 @@
 		"confidentialBoxTitle":"Mark this entire section as confidential",
 		"confidentialBoxDescription":"Enabling this will hide all data in this section from XBRL report."
 	},
+	"organization": {
+		"Aksjeselskap": "Private limited company",
+		"Allmennaksjeselskap": "Public limited company",
+		"Enkeltpersonforetak": "Sole proprietorship",
+		"Ansvarlig selskap med solidarisk ansvar": "General partnership",
+		"Ansvarlig selskap med delt ansvar": "Partnership with shared liability",
+		"Samvirkeforetak": "Cooperative",
+		"Norskregistrert utenlandsk foretak": "Norwegian-registered foreign enterprise",
+		"Kommandittselskap": "Limited partnership",
+		"Stiftelse": "Foundation",
+		"Selskap med begrenset ansvar": "Limited liability enterprise",
+		"Forening/lag/innretning": "Association",
+		"Statsforetak": "State enterprise",
+		"Interkommunalt selskap": "Intermunicipal company",
+		"Europeisk selskap": "European company",
+		"Europeisk samvirkeforetak": "European cooperative",
+		"Eierseksjonssameie": "Condominium association",
+		"Borettslag": "Housing cooperative"
+	},
 	"language": {
 		"label": "Language"
 	},

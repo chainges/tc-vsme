@@ -38,6 +38,7 @@ import {
 	registerActiveOrganization,
 	setupOrganization,
 } from '@/lib/convex/setup-organization'
+import { m } from "@/paraglide/messages"
 
 /**
  * Server function to check Clerk directly for hasVsme permission.
@@ -170,6 +171,7 @@ function CreateOrganizationPage() {
 	)
 
 	const handleSelect = (org: BrregUnit) => {
+
 		setSelectedOrg(org)
 		// Suggest slug: lowercase, replace spaces/special chars with hyphens
 		const suggestedSlug = org.navn
@@ -222,7 +224,7 @@ function CreateOrganizationPage() {
 					naceCode: selectedOrg.naeringskode1?.kode,
 					industry: selectedOrg.naeringskode1?.beskrivelse,
 					numberEmployees: selectedOrg.antallAnsatte,
-					// businessModel: selectedOrg.aktivitet?.join(' '),
+					businessModel: selectedOrg.organisasjonsform.kode,
 					// TODO: productsAndServices
 				},
 			})
@@ -481,7 +483,11 @@ function CreateOrganizationPage() {
 								<span className='hidden rounded-full bg-[#dcefe7] px-3 py-1 text-xs text-[#168b56] sm:block'>
 									Verified in register
 								</span>
-								<Button variant='ghost' onClick={() => setStep(1)} className='text-primary hover:text-white hover:bg-primary cursor-pointer'>
+								<Button
+									variant='ghost'
+									onClick={() => setStep(1)}
+									className='text-primary hover:text-white hover:bg-primary cursor-pointer'
+								>
 									Change
 								</Button>
 							</div>
@@ -492,7 +498,12 @@ function CreateOrganizationPage() {
 											Organization name
 										</Label>
 										<div className='relative'>
-											<Input id='org-name' value={selectedOrg.navn} readOnly className={`${fieldClass} pr-10 text-xs lg:text-md`} />
+											<Input
+												id='org-name'
+												value={selectedOrg.navn}
+												readOnly
+												className={`${fieldClass} pr-10 text-xs lg:text-md`}
+											/>
 											<LockKeyhole className='absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#718096]' />
 										</div>
 									</div>
@@ -516,7 +527,12 @@ function CreateOrganizationPage() {
 											<Label htmlFor='org-number' className='text-xs text-[#56677e]'>
 												Org. number
 											</Label>
-											<Input id='org-number' value={selectedOrg.organisasjonsnummer} readOnly className={fieldClass + ' text-xs lg:text-md'} />
+											<Input
+												id='org-number'
+												value={selectedOrg.organisasjonsnummer}
+												readOnly
+												className={fieldClass + " text-xs lg:text-md"}
+											/>
 										</div>
 										<div className='grid min-w-0 gap-2'>
 											<Label htmlFor='org-type' className='text-xs text-[#56677e]'>
@@ -526,7 +542,7 @@ function CreateOrganizationPage() {
 												id='org-type'
 												value={selectedOrg.organisasjonsform?.beskrivelse ?? ""}
 												readOnly
-												className={fieldClass + ' text-xs lg:text-md'}
+												className={fieldClass + " text-xs lg:text-md"}
 											/>
 										</div>
 									</div>
@@ -595,7 +611,10 @@ function CreateOrganizationPage() {
 												Role
 											</Label>
 											<Select value={role} onValueChange={(value) => setRole(value as "admin" | "member")}>
-												<SelectTrigger id='invite-role' className='h-9 lg:h-11 text-xs lg:text-md w-full border-[#dce3ed]'>
+												<SelectTrigger
+													id='invite-role'
+													className='h-9 lg:h-11 text-xs lg:text-md w-full border-[#dce3ed]'
+												>
 													<SelectValue />
 												</SelectTrigger>
 												<SelectContent>

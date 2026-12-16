@@ -47,6 +47,7 @@ export const setupOrganization = createServerFn({ method: 'POST' })
 			markets?: string
 			businessRelationships?: string
 			sustainabilityStrategy?: string
+			businessModel?: string
 		}) => data,
 	)
 	.handler(async ({ data }): Promise<SetupOrganizationResult> => {
